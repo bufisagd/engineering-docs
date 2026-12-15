@@ -75,7 +75,7 @@ Allowed topics: `architecture`, `configuration`, `installation`, `locking`, `mon
 
 ## Related content
 
-Operationally approved procedures belong in [`../operations/`](../operations/README.md). Project-specific plans and outcomes belong in [`../projects/`](../projects/README.md). Link between them when useful; avoid maintaining two competing copies of the same instructions.
+Operationally approved procedures belong in [`../runbook/`](../runbook/README.md). Project-specific plans and outcomes belong in [`../projects/`](../projects/README.md). Link between them when useful; avoid maintaining two competing copies of the same instructions.
 
 ## Table of Contents
 

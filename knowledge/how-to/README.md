@@ -20,7 +20,7 @@ They are task-oriented: focus on what the reader needs to do, not on teaching ev
 - Include commands that can be copied safely.
 - Explain placeholders and expected results.
 - Put destructive actions behind explicit warnings and approval requirements.
-- Link to a procedure in `operations/` if it is an approved team operational process.
+- Link to a procedure in `runbook/` if it is an approved team operational process.
 
 ## Table of Contents
 

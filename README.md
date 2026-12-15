@@ -5,7 +5,7 @@ A shared, Git-based workspace for the Database Engineering team.
 This repository helps the team:
 
 1. Learn and share technical knowledge.
-2. Manage engineering projects.
+2. Record what our projects achieved, and why we made each decision.
 3. Operate systems consistently.
 
 ## Start here
@@ -13,8 +13,8 @@ This repository helps the team:
 | I want to... | Go to |
 |---|---|
 | Learn a technical topic | [`knowledge/`](knowledge/README.md) |
-| Find a procedure or standard | [`operations/`](operations/README.md) |
-| See current or completed work | [`projects/`](projects/README.md) |
+| Find a procedure or standard | [`runbook/`](runbook/README.md) |
+| See what we worked on, and why we decided what we did | [`projects/`](projects/README.md) |
 | Create a new document | [`templates/`](templates/README.md) |
 
 ## Working principles
