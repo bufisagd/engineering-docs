@@ -17,7 +17,7 @@ last_reviewed:
 
 Most tables reuse their free space, so you usually do not need this. If the table will grow back to the same size, leave it as it is.
 
-## Prerequisites
+## Scope and prerequisites
 
 - You have followed [Control table bloat](postgresql-control-table-bloat.md), so that the bloat does not simply return
 - The table owner or a superuser
@@ -78,8 +78,14 @@ WHERE NOT indisvalid;
 
 This should return no rows.
 
+## Risks and recovery notes
+
+- `VACUUM FULL` blocks all access to the table for as long as it runs. Try it on a copy first to learn how long it takes.
+- Both rebuilds temporarily need space for a second copy. If the disk fills up, the command fails and the original stays intact.
+- Both generate a lot of WAL, so standbys may fall behind for a while.
+
 ## Related
 
-- [Storage internals](../explanations/postgresql-18-storage-internals.md)
+- [Storage internals](../explanations/postgresql-storage-internals.md)
 - [Official documentation: VACUUM](https://www.postgresql.org/docs/18/sql-vacuum.html)
 - [Official documentation: REINDEX](https://www.postgresql.org/docs/18/sql-reindex.html)

@@ -15,7 +15,7 @@ last_reviewed:
 
 > **Status: draft.** Written for PostgreSQL 18. The SQL was tested on version 16, except for `total_autovacuum_time`, which is new in 18. Validate on a test system before production use.
 
-## Prerequisites
+## Scope and prerequisites
 
 - You have followed [Control table bloat](postgresql-control-table-bloat.md). Tuning does not help while an old transaction or slot holds vacuum back.
 - The table owner for step 1, a superuser for step 2
@@ -41,7 +41,7 @@ ALTER TABLE orders RESET (autovacuum_vacuum_scale_factor, autovacuum_vacuum_thre
 
 ## 2. Let more tables be vacuumed at once
 
-If *many* tables wait for a vacuum at once, all workers may be busy. **[18]** You can add workers without a restart, up to `autovacuum_worker_slots` (normally 16):
+If *many* tables wait for a vacuum at once, all workers may be busy. Since version 18, you can add workers without a restart, up to `autovacuum_worker_slots` (normally 16):
 
 ```sql
 ALTER SYSTEM SET autovacuum_max_workers = 5;
@@ -69,8 +69,14 @@ Success looks like this:
 
 Also watch storage load. If vacuum now slows down queries, lower `autovacuum_vacuum_cost_limit` again.
 
+## Risks and recovery notes
+
+- More frequent vacuums mean more I/O. Change one table or one setting at a time, and watch the effect.
+- Each worker can use up to `autovacuum_work_mem`, so more workers need more memory.
+- Do not turn autovacuum off to reduce load. Dead tuples then build up, and wraparound protection will eventually start it anyway.
+
 ## Related
 
-- [Row versions and vacuum](../explanations/postgresql-18-mvcc-and-vacuum.md)
-- [Vacuum settings and defaults](../references/postgresql-18-operations-reference.md#vacuum)
+- [Row versions and vacuum](../explanations/postgresql-mvcc-and-vacuum.md)
+- [Vacuum settings and defaults](../references/postgresql-operations-reference.md#vacuum)
 - [Official documentation: vacuuming settings](https://www.postgresql.org/docs/18/runtime-config-vacuum.html)

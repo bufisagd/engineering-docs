@@ -15,7 +15,7 @@ last_reviewed:
 
 > **Status: draft.** Written for PostgreSQL 18. The diagnostic queries were tested on version 16. Validate on a test system before production use.
 
-## Prerequisites
+## Scope and prerequisites
 
 - A superuser, or a role with `pg_read_all_stats` (to see all queries) and `pg_signal_backend` (to end sessions of non-superusers)
 - Approval from the application owner before you end a session in production
@@ -108,8 +108,14 @@ ALTER SYSTEM SET log_lock_waits = on;
 SELECT pg_reload_conf();
 ```
 
+## Risks and recovery notes
+
+- Uncommitted work of an ended session is lost, and the application may need to retry.
+- Rolling back a large transaction is quick in PostgreSQL, but it leaves dead tuples behind. Vacuum cleans these up later.
+- If the same blocker keeps coming back, the cause is in the application. Ending sessions only treats the symptom.
+
 ## Related
 
-- [Row versions and vacuum](../explanations/postgresql-18-mvcc-and-vacuum.md)
-- [Transaction and lock terms](../references/postgresql-18-operations-reference.md#transactions-and-locks)
+- [Row versions and vacuum](../explanations/postgresql-mvcc-and-vacuum.md)
+- [Transaction and lock terms](../references/postgresql-operations-reference.md#transactions-and-locks)
 - [Official documentation: explicit locking](https://www.postgresql.org/docs/18/explicit-locking.html)

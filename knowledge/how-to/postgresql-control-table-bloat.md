@@ -15,7 +15,7 @@ last_reviewed:
 
 > **Status: draft.** Written for PostgreSQL 18. Queries were tested on version 16. Validate on a test system before production use.
 
-## Prerequisites
+## Scope and prerequisites
 
 - A superuser, or the table owner plus `pg_read_all_stats`
 - A connection to the database that contains the table
@@ -91,8 +91,14 @@ Check again over the next days:
 | Dead tuples build up again and nothing holds vacuum back | [Tune autovacuum](postgresql-tune-autovacuum.md) (advanced) |
 | The file is still far larger than its data needs | [Reclaim table space](postgresql-reclaim-table-space.md) (advanced) |
 
+## Risks and recovery notes
+
+- A manual vacuum adds I/O load. On a busy server, run it at a quiet time.
+- A vacuum can be cancelled safely. The table stays intact, but some of the work has to be repeated.
+- Ending a session to release an old snapshot loses its uncommitted work.
+
 ## Related
 
-- [Why dead tuples exist](../explanations/postgresql-18-mvcc-and-vacuum.md)
-- [Vacuum terms and defaults](../references/postgresql-18-operations-reference.md#vacuum)
+- [Why dead tuples exist](../explanations/postgresql-mvcc-and-vacuum.md)
+- [Vacuum terms and defaults](../references/postgresql-operations-reference.md#vacuum)
 - [Official documentation: routine vacuuming](https://www.postgresql.org/docs/18/routine-vacuuming.html)

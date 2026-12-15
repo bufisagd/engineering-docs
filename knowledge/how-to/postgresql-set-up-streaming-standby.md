@@ -28,7 +28,7 @@ This guide sets up **asynchronous** replication: if the primary is lost, the mos
 ## Prerequisites
 
 - Two RHEL servers with the same CPU architecture and the same PostgreSQL major version
-- A running primary (see the [setup tutorial](../tutorials/postgresql-18-setup-on-rhel.md))
+- A running primary (see the [setup tutorial](../tutorials/postgresql-setup-on-rhel.md))
 - `postgresql18-server` and `postgresql18-contrib` installed on the standby, with **no** cluster initialized
 - At least as much disk space on the standby as on the primary
 - Approval to restart the primary, if step 1 requires it
@@ -200,6 +200,6 @@ Then point the applications to the new primary. The old one cannot simply rejoin
 
 ## Related
 
-- [The write-ahead log and checkpoints](../explanations/postgresql-18-wal-and-checkpoints.md)
-- [Replication terms](../references/postgresql-18-operations-reference.md#replication)
+- [The write-ahead log and checkpoints](../explanations/postgresql-wal-and-checkpoints.md)
+- [Replication terms](../references/postgresql-operations-reference.md#replication)
 - [Official documentation: log-shipping standby servers](https://www.postgresql.org/docs/18/warm-standby.html)

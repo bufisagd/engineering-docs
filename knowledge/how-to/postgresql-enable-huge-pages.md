@@ -15,7 +15,7 @@ last_reviewed:
 
 > **Status: draft.** Written for PostgreSQL 18 on RHEL. These steps follow the official documentation and have not been run. Validate on a test system before production use.
 
-## Prerequisites
+## Scope and prerequisites
 
 - `shared_buffers` has its final value: see [Size memory and connections](postgresql-size-memory-and-connections.md)
 - `sudo` rights, and approval to restart the service
@@ -63,5 +63,5 @@ This should return `on`. If it returns `off`, PostgreSQL could not get enough hu
 
 ## Related
 
-- [Processes and memory](../explanations/postgresql-18-processes-and-memory.md)
+- [Processes and memory](../explanations/postgresql-processes-and-memory.md)
 - [Official documentation: Linux huge pages](https://www.postgresql.org/docs/18/kernel-resources.html#LINUX-HUGE-PAGES)

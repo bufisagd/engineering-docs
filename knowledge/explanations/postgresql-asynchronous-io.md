@@ -7,11 +7,11 @@ topics: [postgresql, architecture, performance]
 last_reviewed:
 ---
 
-# Asynchronous I/O in PostgreSQL 18
+# Asynchronous I/O in PostgreSQL
 
 Version 18 can request several pages from storage at once, instead of waiting for each one. This is called **asynchronous I/O (AIO)**, and it is on by default.
 
-**Read first:** [Processes and memory](postgresql-18-processes-and-memory.md)
+**Read first:** [Processes and memory](postgresql-processes-and-memory.md)
 
 ## The problem it solves
 
@@ -55,7 +55,7 @@ Reads done by I/O workers belong to those processes, not to the backend. Keep th
 
 ## Related
 
-- Look up settings: [Internals reference](../references/postgresql-18-internals-reference.md)
+- Look up settings: [Internals reference](../references/postgresql-internals-reference.md)
 
 ## Sources
 

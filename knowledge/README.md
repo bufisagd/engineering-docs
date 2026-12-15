@@ -63,6 +63,12 @@ last_reviewed: 2026-01-31
 | `topics` | Tags from the list below. |
 | `last_reviewed` | Date (`YYYY-MM-DD`) when someone last confirmed that the content is correct. Leave it empty until then. Fixing a typo is not a review. |
 
+Conventions:
+
+- Name files after the topic, without a version: `postgresql-tune-autovacuum.md`. Leave the version out of the title too, and state it in the description and the text.
+- In a page with commands to run, add a visible note while it is a draft. Say what was tested, and on which version.
+- In references, mark what is new or changed in a version with a tag such as **[18]**, and explain the tag at the top. Elsewhere, write "new in version 18".
+
 Write each document for **one level**. If part of it needs much more knowledge than the rest, move that part to its own document and link to it.
 
 Allowed topics: `architecture`, `configuration`, `installation`, `locking`, `monitoring`, `performance`, `postgresql`, `replication`, `rhel`, `storage`, `troubleshooting`, `vacuum`, `wal`. Reuse a tag where possible. If you need a new one, add it to this list in the same commit.
@@ -79,19 +85,19 @@ New to a topic? Start with the beginner documents, then move on to intermediate 
 
 | Level | Document | About |
 |---|---|---|
-| Beginner | [Set up PostgreSQL 18 on RHEL](tutorials/postgresql-18-setup-on-rhel.md) | Install PostgreSQL 18 on RHEL, create a first database, and load data into it. |
-| Intermediate | [Explore a running PostgreSQL 18 server](tutorials/postgresql-18-explore-running-server.md) | See the files, row versions, vacuum, and processes of a running PostgreSQL 18 server for yourself. |
+| Beginner | [Set up PostgreSQL on RHEL](tutorials/postgresql-setup-on-rhel.md) | Install PostgreSQL 18 on RHEL, create a first database, and load data into it. |
+| Intermediate | [Explore a running PostgreSQL server](tutorials/postgresql-explore-running-server.md) | See the files, row versions, vacuum, and processes of a running PostgreSQL 18 server for yourself. |
 
 ### Explanations
 
 | Level | Document | About |
 |---|---|---|
-| Beginner | [PostgreSQL 18 architecture: an overview](explanations/postgresql-18-architecture.md) | A first look at the processes, memory, and files of PostgreSQL 18, and what happens when you read and write data. |
-| Intermediate | [Processes and memory in PostgreSQL 18](explanations/postgresql-18-processes-and-memory.md) | How PostgreSQL 18 uses processes and memory to serve connections and run queries. |
-| Intermediate | [Row versions and vacuum in PostgreSQL 18](explanations/postgresql-18-mvcc-and-vacuum.md) | Why PostgreSQL 18 keeps several versions of a row, and how vacuum cleans them up. |
-| Intermediate | [The write-ahead log and checkpoints in PostgreSQL 18](explanations/postgresql-18-wal-and-checkpoints.md) | How the write-ahead log and checkpoints in PostgreSQL 18 protect data and make replication possible. |
-| Advanced | [Storage internals of PostgreSQL 18](explanations/postgresql-18-storage-internals.md) | How PostgreSQL 18 lays out tables on disk, and how this affects updates, large values, and transaction ID wraparound. |
-| Advanced | [Asynchronous I/O in PostgreSQL 18](explanations/postgresql-18-asynchronous-io.md) | What asynchronous I/O in PostgreSQL 18 does, which workloads benefit, and how to choose an I/O method. |
+| Beginner | [PostgreSQL architecture: an overview](explanations/postgresql-architecture.md) | A first look at the processes, memory, and files of PostgreSQL 18, and what happens when you read and write data. |
+| Intermediate | [Processes and memory in PostgreSQL](explanations/postgresql-processes-and-memory.md) | How PostgreSQL 18 uses processes and memory to serve connections and run queries. |
+| Intermediate | [Row versions and vacuum in PostgreSQL](explanations/postgresql-mvcc-and-vacuum.md) | Why PostgreSQL 18 keeps several versions of a row, and how vacuum cleans them up. |
+| Intermediate | [The write-ahead log and checkpoints in PostgreSQL](explanations/postgresql-wal-and-checkpoints.md) | How the write-ahead log and checkpoints in PostgreSQL 18 protect data and make replication possible. |
+| Advanced | [Storage internals of PostgreSQL](explanations/postgresql-storage-internals.md) | How PostgreSQL 18 lays out tables on disk, and how this affects updates, large values, and transaction ID wraparound. |
+| Advanced | [Asynchronous I/O in PostgreSQL](explanations/postgresql-asynchronous-io.md) | What asynchronous I/O in PostgreSQL 18 does, which workloads benefit, and how to choose an I/O method. |
 
 ### How-to
 
@@ -111,6 +117,6 @@ New to a topic? Start with the beginner documents, then move on to intermediate 
 
 | Level | Document | About |
 |---|---|---|
-| Beginner | [PostgreSQL 18 essential terms](references/postgresql-18-terms.md) | The essential PostgreSQL 18 terms for newcomers, with the main RHEL paths and commands. |
-| Intermediate | [PostgreSQL 18 operations reference](references/postgresql-18-operations-reference.md) | Terms, default settings, and monitoring views for operating PostgreSQL 18 day to day. |
-| Advanced | [PostgreSQL 18 internals reference](references/postgresql-18-internals-reference.md) | Terms, files, processes, and settings for the storage, transaction, and I/O internals of PostgreSQL 18. |
+| Beginner | [PostgreSQL essential terms](references/postgresql-terms.md) | The essential PostgreSQL 18 terms for newcomers, with the main RHEL paths and commands. |
+| Intermediate | [PostgreSQL operations reference](references/postgresql-operations-reference.md) | Terms, default settings, and monitoring views for operating PostgreSQL 18 day to day. |
+| Advanced | [PostgreSQL internals reference](references/postgresql-internals-reference.md) | Terms, files, processes, and settings for the storage, transaction, and I/O internals of PostgreSQL 18. |

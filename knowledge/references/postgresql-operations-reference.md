@@ -7,11 +7,11 @@ topics: [postgresql, configuration, monitoring, vacuum, wal, replication]
 last_reviewed:
 ---
 
-# PostgreSQL 18 operations reference
+# PostgreSQL operations reference
 
 **Scope:** PostgreSQL 18. Defaults are from the official documentation; your packages or configuration may differ. **[18]** marks what is new or changed in version 18.
 
-See also: [Essential terms](postgresql-18-terms.md) (beginner) · [Internals reference](postgresql-18-internals-reference.md) (advanced)
+See also: [Essential terms](postgresql-terms.md) (beginner) · [Internals reference](postgresql-internals-reference.md) (advanced)
 
 **Contents:** [Monitoring views](#monitoring-views) · [Memory and connections](#memory-and-connections) · [Transactions and locks](#transactions-and-locks) · [Vacuum](#vacuum) · [WAL and recovery](#wal-and-recovery) · [Replication](#replication) · [Query plans](#query-plans)
 
@@ -124,7 +124,7 @@ Example: a table with 10 million rows is vacuumed after about 2 million dead tup
 | Streaming replication | Sends WAL to a standby as it is generated. Copies the whole cluster. |
 | Logical replication | Sends row changes of selected tables. |
 | Hot standby | A standby that also answers read-only queries. |
-| Replication slot | Keeps the WAL that a receiver still needs. Can fill the disk if the receiver is gone. |
+| Replication slot | Keeps the WAL that a consumer, such as a standby, still needs. Can fill the disk if the consumer is gone. |
 | Replication lag | How far a standby is behind. |
 | Promotion | Turns a standby into a primary. |
 

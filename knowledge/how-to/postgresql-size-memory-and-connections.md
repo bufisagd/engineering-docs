@@ -125,9 +125,15 @@ After a period of normal load, check:
 
 To see whether one query spills to disk, run it with `EXPLAIN ANALYZE` (this executes the query). `Sort Method: external merge  Disk:` means it did not fit in `work_mem`.
 
+## Risks and recovery notes
+
+- A `work_mem` that is too high can exhaust memory, and Linux may then kill a PostgreSQL process. All sessions are disconnected when that happens.
+- On a primary with standbys, raise `max_connections` on the standbys first.
+- To undo a setting, run `ALTER SYSTEM RESET` with its name. Then reload, or restart for `shared_buffers` and `max_connections`.
+
 ## Related
 
 - Next step for large servers: [Enable huge pages](postgresql-enable-huge-pages.md) (advanced)
-- [How PostgreSQL uses memory](../explanations/postgresql-18-processes-and-memory.md)
-- [Memory parameters and defaults](../references/postgresql-18-operations-reference.md#memory-and-connections)
+- [How PostgreSQL uses memory](../explanations/postgresql-processes-and-memory.md)
+- [Memory parameters and defaults](../references/postgresql-operations-reference.md#memory-and-connections)
 - [Official documentation: resource consumption](https://www.postgresql.org/docs/18/runtime-config-resource.html)

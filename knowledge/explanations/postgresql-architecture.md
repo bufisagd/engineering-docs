@@ -7,7 +7,7 @@ topics: [postgresql, architecture]
 last_reviewed:
 ---
 
-# PostgreSQL 18 architecture: an overview
+# PostgreSQL architecture: an overview
 
 PostgreSQL is a program that stores data and answers questions about it. When it runs, it has three parts:
 
@@ -83,12 +83,12 @@ Old versions eventually need to be removed. A background process called **autova
 
 ## Next steps
 
-- Try it: [Set up PostgreSQL 18 on RHEL](../tutorials/postgresql-18-setup-on-rhel.md)
-- Look up a word: [Essential terms](../references/postgresql-18-terms.md)
+- Try it: [Set up PostgreSQL on RHEL](../tutorials/postgresql-setup-on-rhel.md)
+- Look up a word: [Essential terms](../references/postgresql-terms.md)
 - Go deeper (intermediate):
-  - [Processes and memory](postgresql-18-processes-and-memory.md)
-  - [Row versions and vacuum](postgresql-18-mvcc-and-vacuum.md)
-  - [The write-ahead log and checkpoints](postgresql-18-wal-and-checkpoints.md)
+  - [Processes and memory](postgresql-processes-and-memory.md)
+  - [Row versions and vacuum](postgresql-mvcc-and-vacuum.md)
+  - [The write-ahead log and checkpoints](postgresql-wal-and-checkpoints.md)
 
 ## Sources
 

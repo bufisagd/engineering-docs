@@ -7,11 +7,11 @@ topics: [postgresql, architecture, performance]
 last_reviewed:
 ---
 
-# Processes and memory in PostgreSQL 18
+# Processes and memory in PostgreSQL
 
 PostgreSQL gives each connection its own process, and all processes share one area of memory. This explains why connections are expensive, and why a small memory setting can use a lot of RAM.
 
-**Read first:** [PostgreSQL 18 architecture: an overview](postgresql-18-architecture.md)
+**Read first:** [PostgreSQL architecture: an overview](postgresql-architecture.md)
 
 ## One backend per connection
 
@@ -71,8 +71,8 @@ The planner relies on statistics about your data. If they are out of date, it ca
 ## Related
 
 - Apply it: [Size memory and connections](../how-to/postgresql-size-memory-and-connections.md)
-- Look up settings: [Operations reference](../references/postgresql-18-operations-reference.md)
-- Go deeper: [Asynchronous I/O](postgresql-18-asynchronous-io.md)
+- Look up settings: [Operations reference](../references/postgresql-operations-reference.md)
+- Go deeper: [Asynchronous I/O](postgresql-asynchronous-io.md)
 
 ## Sources
 

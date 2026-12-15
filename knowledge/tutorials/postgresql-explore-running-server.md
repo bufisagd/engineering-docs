@@ -7,7 +7,7 @@ topics: [postgresql, rhel, architecture, vacuum]
 last_reviewed:
 ---
 
-# Explore a running PostgreSQL 18 server
+# Explore a running PostgreSQL server
 
 In this tutorial you use small experiments to see how PostgreSQL works inside: where a table is stored, what an update really does, how vacuum helps, and which processes are running.
 
@@ -17,7 +17,7 @@ Allow about 20 minutes.
 
 ## Prerequisites
 
-- The server and the `shop` database from [Set up PostgreSQL 18 on RHEL](postgresql-18-setup-on-rhel.md)
+- The server and the `shop` database from [Set up PostgreSQL on RHEL](postgresql-setup-on-rhel.md)
 - Basic SQL: `SELECT` and `UPDATE`
 
 ## Step 1: Find your table on disk
@@ -156,8 +156,8 @@ Open two `psql` sessions. In the first, run `BEGIN;` and update one row, but do 
 
 ## Next steps
 
-- Understand steps 2 and 3: [Row versions and vacuum](../explanations/postgresql-18-mvcc-and-vacuum.md)
-- Understand step 4: [Processes and memory](../explanations/postgresql-18-processes-and-memory.md)
+- Understand steps 2 and 3: [Row versions and vacuum](../explanations/postgresql-mvcc-and-vacuum.md)
+- Understand step 4: [Processes and memory](../explanations/postgresql-processes-and-memory.md)
 - Solve the situation from the exercise: [Resolve blocking sessions](../how-to/postgresql-resolve-blocking-sessions.md)
 
 ## Sources

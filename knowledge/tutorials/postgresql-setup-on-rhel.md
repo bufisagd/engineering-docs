@@ -7,7 +7,7 @@ topics: [postgresql, rhel, installation]
 last_reviewed:
 ---
 
-# Set up PostgreSQL 18 on RHEL
+# Set up PostgreSQL on RHEL
 
 In this tutorial you install PostgreSQL 18 on a Red Hat Enterprise Linux (RHEL) machine, and create your first database with some data in it.
 
@@ -203,9 +203,9 @@ sudo rm -rf /var/lib/pgsql/18
 
 ## Next steps
 
-- Continue with this server: [Explore a running PostgreSQL 18 server](postgresql-18-explore-running-server.md) (keep the `shop` database)
-- Understand what you installed: [PostgreSQL 18 architecture: an overview](../explanations/postgresql-18-architecture.md)
-- Look up a word: [Essential terms](../references/postgresql-18-terms.md)
+- Continue with this server: [Explore a running PostgreSQL server](postgresql-explore-running-server.md) (keep the `shop` database)
+- Understand what you installed: [PostgreSQL architecture: an overview](../explanations/postgresql-architecture.md)
+- Look up a word: [Essential terms](../references/postgresql-terms.md)
 
 ## Sources
 

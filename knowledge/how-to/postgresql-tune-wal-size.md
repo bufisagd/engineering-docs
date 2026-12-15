@@ -15,7 +15,7 @@ last_reviewed:
 
 > **Status: draft.** Written for PostgreSQL 18. The SQL was tested on version 16, except for `pg_stat_checkpointer` and `idle_replication_slot_timeout`, which do not exist there. Validate on a test system before production use.
 
-## Prerequisites
+## Scope and prerequisites
 
 - You have followed [Diagnose WAL growth](postgresql-diagnose-wal-growth.md)
 - A superuser
@@ -73,8 +73,14 @@ After a day, `num_timed` should have increased much more than `num_requested`. `
 
 To undo a change, run `ALTER SYSTEM RESET` with the name of the setting, then `SELECT pg_reload_conf();`.
 
+## Risks and recovery notes
+
+- A larger `max_wal_size` needs more disk space and can make crash recovery slower.
+- A slot that exceeds its limit is invalidated, and its consumer may have to be rebuilt.
+- Keep the limit for slots well below the free space on the disk.
+
 ## Related
 
-- [The write-ahead log and checkpoints](../explanations/postgresql-18-wal-and-checkpoints.md)
-- [WAL settings](../references/postgresql-18-operations-reference.md#wal-and-recovery)
+- [The write-ahead log and checkpoints](../explanations/postgresql-wal-and-checkpoints.md)
+- [WAL settings](../references/postgresql-operations-reference.md#wal-and-recovery)
 - [Official documentation: replication settings](https://www.postgresql.org/docs/18/runtime-config-replication.html)
