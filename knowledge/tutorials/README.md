@@ -22,3 +22,8 @@ A good tutorial takes a reader from a known starting point to a small, verifiabl
 - Make success observable.
 
 ## Table of Contents
+
+| Level | Document | About |
+|---|---|---|
+| Beginner | [Set up PostgreSQL 18 on RHEL](postgresql-18-setup-on-rhel.md) | Install PostgreSQL 18 on RHEL, create a first database, and load data into it. |
+| Intermediate | [Explore a running PostgreSQL 18 server](postgresql-18-explore-running-server.md) | See the files, row versions, vacuum, and processes of a running PostgreSQL 18 server for yourself. |

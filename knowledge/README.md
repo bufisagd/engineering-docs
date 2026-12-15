@@ -39,16 +39,78 @@ For learning-oriented and explanatory content, use these prompts:
 
 It is a writing aid, not a rigid template. A short reference page does not need to answer every question.
 
+## Document metadata
+
+Start every document, except `README.md` files, with this block:
+
+```yaml
+---
+description: One sentence on what the document covers, including the product version.
+owner: Name
+status: draft
+level: beginner
+topics: [postgresql, architecture]
+last_reviewed: 2026-01-31
+---
+```
+
+| Field | Meaning |
+|---|---|
+| `description` | What the document covers, in one sentence. Name the product version if it matters. |
+| `owner` | Who keeps the document correct. One name, not a team. |
+| `status` | `draft`: not fully validated. `validated`: someone has confirmed it works. `deprecated`: do not use. |
+| `level` | `beginner`: no knowledge of the topic needed. `intermediate`: knows the basics and uses the system. `advanced`: can operate it in production. |
+| `topics` | Tags from the list below. |
+| `last_reviewed` | Date (`YYYY-MM-DD`) when someone last confirmed that the content is correct. Leave it empty until then. Fixing a typo is not a review. |
+
+Write each document for **one level**. If part of it needs much more knowledge than the rest, move that part to its own document and link to it.
+
+Allowed topics: `architecture`, `configuration`, `installation`, `locking`, `monitoring`, `performance`, `postgresql`, `replication`, `rhel`, `storage`, `troubleshooting`, `vacuum`, `wal`. Reuse a tag where possible. If you need a new one, add it to this list in the same commit.
+
 ## Related content
 
 Operationally approved procedures belong in [`../operations/`](../operations/README.md). Project-specific plans and outcomes belong in [`../projects/`](../projects/README.md). Link between them when useful; avoid maintaining two competing copies of the same instructions.
 
 ## Table of Contents
 
+New to a topic? Start with the beginner documents, then move on to intermediate and advanced.
+
 ### Tutorials
+
+| Level | Document | About |
+|---|---|---|
+| Beginner | [Set up PostgreSQL 18 on RHEL](tutorials/postgresql-18-setup-on-rhel.md) | Install PostgreSQL 18 on RHEL, create a first database, and load data into it. |
+| Intermediate | [Explore a running PostgreSQL 18 server](tutorials/postgresql-18-explore-running-server.md) | See the files, row versions, vacuum, and processes of a running PostgreSQL 18 server for yourself. |
 
 ### Explanations
 
+| Level | Document | About |
+|---|---|---|
+| Beginner | [PostgreSQL 18 architecture: an overview](explanations/postgresql-18-architecture.md) | A first look at the processes, memory, and files of PostgreSQL 18, and what happens when you read and write data. |
+| Intermediate | [Processes and memory in PostgreSQL 18](explanations/postgresql-18-processes-and-memory.md) | How PostgreSQL 18 uses processes and memory to serve connections and run queries. |
+| Intermediate | [Row versions and vacuum in PostgreSQL 18](explanations/postgresql-18-mvcc-and-vacuum.md) | Why PostgreSQL 18 keeps several versions of a row, and how vacuum cleans them up. |
+| Intermediate | [The write-ahead log and checkpoints in PostgreSQL 18](explanations/postgresql-18-wal-and-checkpoints.md) | How the write-ahead log and checkpoints in PostgreSQL 18 protect data and make replication possible. |
+| Advanced | [Storage internals of PostgreSQL 18](explanations/postgresql-18-storage-internals.md) | How PostgreSQL 18 lays out tables on disk, and how this affects updates, large values, and transaction ID wraparound. |
+| Advanced | [Asynchronous I/O in PostgreSQL 18](explanations/postgresql-18-asynchronous-io.md) | What asynchronous I/O in PostgreSQL 18 does, which workloads benefit, and how to choose an I/O method. |
+
 ### How-to
 
+| Level | Document | About |
+|---|---|---|
+| Intermediate | [Resolve blocking sessions in PostgreSQL](how-to/postgresql-resolve-blocking-sessions.md) | Find and safely end sessions that block others in PostgreSQL 18, and prevent a repeat. |
+| Intermediate | [Control table bloat in PostgreSQL](how-to/postgresql-control-table-bloat.md) | Find out why dead tuples accumulate in PostgreSQL 18, remove the cause, and vacuum the table. |
+| Intermediate | [Diagnose WAL growth in PostgreSQL](how-to/postgresql-diagnose-wal-growth.md) | Find out what fills pg_wal or causes frequent checkpoints in PostgreSQL 18. |
+| Intermediate | [Size memory and connections in PostgreSQL](how-to/postgresql-size-memory-and-connections.md) | Choose, apply, and verify memory and connection settings for a dedicated PostgreSQL 18 server. |
+| Advanced | [Tune autovacuum in PostgreSQL](how-to/postgresql-tune-autovacuum.md) | Make autovacuum run earlier or faster in PostgreSQL 18, for one busy table or the whole server. |
+| Advanced | [Reclaim table space in PostgreSQL](how-to/postgresql-reclaim-table-space.md) | Shrink a bloated table or index in PostgreSQL 18 and return the space to the operating system. |
+| Advanced | [Tune WAL size and retention in PostgreSQL](how-to/postgresql-tune-wal-size.md) | Set max_wal_size for your workload and limit the WAL that replication slots can retain in PostgreSQL 18. |
+| Advanced | [Enable huge pages for PostgreSQL](how-to/postgresql-enable-huge-pages.md) | Reserve and enable Linux huge pages for PostgreSQL 18 shared memory on RHEL. |
+| Advanced | [Set up a streaming replication standby in PostgreSQL](how-to/postgresql-set-up-streaming-standby.md) | Build an asynchronous streaming replication standby for PostgreSQL 18 on RHEL, and promote it. |
+
 ### References
+
+| Level | Document | About |
+|---|---|---|
+| Beginner | [PostgreSQL 18 essential terms](references/postgresql-18-terms.md) | The essential PostgreSQL 18 terms for newcomers, with the main RHEL paths and commands. |
+| Intermediate | [PostgreSQL 18 operations reference](references/postgresql-18-operations-reference.md) | Terms, default settings, and monitoring views for operating PostgreSQL 18 day to day. |
+| Advanced | [PostgreSQL 18 internals reference](references/postgresql-18-internals-reference.md) | Terms, files, processes, and settings for the storage, transaction, and I/O internals of PostgreSQL 18. |
