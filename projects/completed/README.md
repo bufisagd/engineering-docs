@@ -27,3 +27,4 @@ After that, change a record only to correct mistakes or to add what became known
 
 | Project | Owner | Ended | Main result |
 |---|---|---|---|
+| **Example (fictional):** [Partition the API request log with pg_partman](2026-example-partition-api-request-log.md) | Example DBA | 2026-11-20 | Old data is removed in under a second instead of six hours |

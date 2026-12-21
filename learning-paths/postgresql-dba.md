@@ -210,4 +210,6 @@ Choose the newest edition of each book. Settings and tools change between Postgr
 
 - Join the on-call rotation together with an experienced DBA
 - Improve a document in [`knowledge/`](../knowledge/README.md), or write a missing one
-- Specialize, for example in performance, automation, or cloud databases
+- Choose a [specialization](README.md#specializations), or a [domain](README.md#domains) that your team supports
+- Learn another way to run PostgreSQL: [CloudNativePG](cloudnativepg.md), [Neon](neon.md), or [Supabase](supabase.md)
+- Learn a cloud platform: [Google Cloud](gcp-foundations.md), [AWS](aws-foundations.md), or [Alibaba Cloud](alibaba-cloud-foundations.md)
