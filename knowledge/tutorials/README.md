@@ -27,3 +27,11 @@ A good tutorial takes a reader from a known starting point to a small, verifiabl
 |---|---|---|
 | Beginner | [Set up PostgreSQL on RHEL](postgresql-setup-on-rhel.md) | Install PostgreSQL 18 on RHEL, create a first database, and load data into it. |
 | Intermediate | [Explore a running PostgreSQL server](postgresql-explore-running-server.md) | See the files, row versions, vacuum, and processes of a running PostgreSQL 18 server for yourself. |
+
+### Google Cloud
+
+Tutorials for the Google Cloud learning paths are grouped by path and stage, one tutorial per topic: [Google Cloud tutorials](gcp/README.md).
+
+### Supabase
+
+Tutorials for the Supabase learning path are grouped by stage, one tutorial per topic: [Supabase tutorials](supabase/README.md).

@@ -71,7 +71,7 @@ Conventions:
 
 Write each document for **one level**. If part of it needs much more knowledge than the rest, move that part to its own document and link to it.
 
-Allowed topics: `architecture`, `configuration`, `installation`, `locking`, `monitoring`, `performance`, `postgresql`, `replication`, `rhel`, `storage`, `troubleshooting`, `vacuum`, `wal`. Reuse a tag where possible. If you need a new one, add it to this list in the same commit.
+Allowed topics: `ai`, `alibaba-cloud`, `analytics`, `architecture`, `automation`, `aws`, `cassandra`, `cloudnativepg`, `cockroachdb`, `configuration`, `couchdb`, `data-modeling`, `dynamodb`, `elasticsearch`, `gcp`, `geospatial`, `hbase`, `high-availability`, `installation`, `locking`, `migration`, `mongodb`, `monitoring`, `mysql`, `neo4j`, `neon`, `oracle`, `performance`, `postgresql`, `redis`, `replication`, `rhel`, `security`, `sql-server`, `storage`, `supabase`, `time-series`, `troubleshooting`, `vacuum`, `wal`. Reuse a tag where possible. If you need a new one, add it to this list in the same commit.
 
 ## Related content
 
@@ -87,6 +87,10 @@ New to a topic? Start with the beginner documents, then move on to intermediate 
 |---|---|---|
 | Beginner | [Set up PostgreSQL on RHEL](tutorials/postgresql-setup-on-rhel.md) | Install PostgreSQL 18 on RHEL, create a first database, and load data into it. |
 | Intermediate | [Explore a running PostgreSQL server](tutorials/postgresql-explore-running-server.md) | See the files, row versions, vacuum, and processes of a running PostgreSQL 18 server for yourself. |
+
+Tutorials for the Google Cloud learning paths are grouped by path and stage: [Google Cloud tutorials](tutorials/gcp/README.md).
+
+Tutorials for the Supabase learning path are grouped by stage: [Supabase tutorials](tutorials/supabase/README.md).
 
 ### Explanations
 
