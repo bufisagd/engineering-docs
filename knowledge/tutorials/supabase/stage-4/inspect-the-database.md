@@ -64,7 +64,7 @@ Type  | Name         | Bloat | Waste
 table | public.notes | 2.2   | 12 MB
 ```
 
-The table is about twice as big as its data needs. That is normal after such an update: vacuum lets PostgreSQL **reuse** the space, but doesn't give it back to the disk. See [Control table bloat](../../../how-to/postgresql-control-table-bloat.md) for what to do about it.
+The table is about twice as big as its data needs. That is normal after such an update: vacuum lets PostgreSQL **reuse** the space, but doesn't give it back to the disk. See [Control table bloat](../../../how-to/postgresql/control-table-bloat.md) for what to do about it.
 
 ## Step 3: Create a blocked session and find it
 
@@ -97,7 +97,7 @@ where datname = current_database() and backend_type = 'client backend' and pid <
 
 The session with `wait_event_type` `Lock` is the victim. The number in `blocked_by` is the one to look at.
 
-Type `rollback;` in the first terminal. The second one continues at once. On a real system, find the owner of a blocking session before you end it. See [Resolve blocking sessions](../../../how-to/postgresql-resolve-blocking-sessions.md).
+Type `rollback;` in the first terminal. The second one continues at once. On a real system, find the owner of a blocking session before you end it. See [Resolve blocking sessions](../../../how-to/postgresql/resolve-blocking-sessions.md).
 
 ## Step 4: Find expensive queries
 

@@ -159,9 +159,9 @@ sudo -iu postgres psql -c "SELECT usename, application_name, client_addr, state,
 ```
 
 - **Many `idle` connections from one application:** it probably does not close them. Ask its owner to fix or restart it.
-- **Many `active` ones:** they may wait for a lock. See [Resolve blocking sessions](../../knowledge/how-to/postgresql-resolve-blocking-sessions.md).
+- **Many `active` ones:** they may wait for a lock. See [Resolve blocking sessions](../../knowledge/how-to/postgresql/resolve-blocking-sessions.md).
 
-Raising `max_connections` is rarely the right first step, and needs a restart. See [Size memory and connections](../../knowledge/how-to/postgresql-size-memory-and-connections.md).
+Raising `max_connections` is rarely the right first step, and needs a restart. See [Size memory and connections](../../knowledge/how-to/postgresql/size-memory-and-connections.md).
 
 ## Validate
 

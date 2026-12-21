@@ -11,7 +11,7 @@ last_reviewed:
 
 The write-ahead log (WAL) is how PostgreSQL keeps your data safe without making every commit slow. It follows one rule: **a change must be in the log on disk before the changed data may be written to its data file.**
 
-**Read first:** [PostgreSQL architecture: an overview](postgresql-architecture.md)
+**Read first:** [PostgreSQL architecture: an overview](architecture.md)
 
 ## What a commit waits for
 
@@ -58,9 +58,9 @@ With `synchronous_commit = off`, a commit does not wait for the log to reach the
 
 ## Related
 
-- Apply it: [Diagnose WAL growth](../how-to/postgresql-diagnose-wal-growth.md)
-- Look up settings: [Operations reference](../references/postgresql-operations-reference.md)
-- Go further: [Set up a streaming replication standby](../how-to/postgresql-set-up-streaming-standby.md)
+- Apply it: [Diagnose WAL growth](../../how-to/postgresql/diagnose-wal-growth.md)
+- Look up settings: [Operations reference](../../references/postgresql/operations-reference.md)
+- Go further: [Set up a streaming replication standby](../../how-to/postgresql/set-up-streaming-standby.md)
 
 ## Sources
 

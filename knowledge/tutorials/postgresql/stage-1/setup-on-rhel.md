@@ -177,7 +177,7 @@ You have succeeded if all of these are true:
 | `Data directory is not empty!` in Step 4 | The cluster already exists. Continue with Step 5. |
 | `password authentication failed` | Reset it: `sudo -u postgres psql -c "\password shop_user"`. |
 
-For other problems, see [PostgreSQL service does not start](../../runbook/troubleshooting/postgresql-service-does-not-start.md) and [PostgreSQL connection fails](../../runbook/troubleshooting/postgresql-connection-fails.md).
+For other problems, see [PostgreSQL service does not start](../../../../runbook/troubleshooting/postgresql-service-does-not-start.md) and [PostgreSQL connection fails](../../../../runbook/troubleshooting/postgresql-connection-fails.md).
 
 ## Exercise
 
@@ -205,9 +205,11 @@ sudo rm -rf /var/lib/pgsql/18
 
 ## Next steps
 
-- Continue with this server: [Explore a running PostgreSQL server](postgresql-explore-running-server.md) (keep the `shop` database)
-- Understand what you installed: [PostgreSQL architecture: an overview](../explanations/postgresql-architecture.md)
-- Look up a word: [Essential terms](../references/postgresql-terms.md)
+- Continue with this server: [Explore a running PostgreSQL server](../stage-3/explore-running-server.md) (keep the `shop` database)
+- Understand what you installed: [PostgreSQL architecture: an overview](../../../explanations/postgresql/architecture.md)
+- Look up a word: [Essential terms](../../../references/postgresql/terms.md)
+- All tutorials for this stage: [Stage 1: Linux and installation](README.md)
+- Learning path: [PostgreSQL DBA](../../../../learning-paths/postgresql-dba.md#stage-1-linux-and-installation), stage 1
 
 ## Sources
 

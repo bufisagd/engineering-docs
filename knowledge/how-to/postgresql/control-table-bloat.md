@@ -69,7 +69,7 @@ SELECT application_name, age(backend_xmin) AS xmin_age
 FROM pg_stat_replication;
 ```
 
-Resolve what you find. For sessions, follow [Resolve blocking sessions](postgresql-resolve-blocking-sessions.md), steps 3 and 4.
+Resolve what you find. For sessions, follow [Resolve blocking sessions](resolve-blocking-sessions.md), steps 3 and 4.
 
 ## 3. Vacuum the table now
 
@@ -88,8 +88,8 @@ Check again over the next days:
 | What you see | What to do |
 |---|---|
 | `dead_pct` stays low and the size is stable | Nothing. The problem is solved. |
-| Dead tuples build up again and nothing holds vacuum back | [Tune autovacuum](postgresql-tune-autovacuum.md) (advanced) |
-| The file is still far larger than its data needs | [Reclaim table space](postgresql-reclaim-table-space.md) (advanced) |
+| Dead tuples build up again and nothing holds vacuum back | [Tune autovacuum](tune-autovacuum.md) (advanced) |
+| The file is still far larger than its data needs | [Reclaim table space](reclaim-table-space.md) (advanced) |
 
 ## Risks and recovery notes
 
@@ -99,6 +99,6 @@ Check again over the next days:
 
 ## Related
 
-- [Why dead tuples exist](../explanations/postgresql-mvcc-and-vacuum.md)
-- [Vacuum terms and defaults](../references/postgresql-operations-reference.md#vacuum)
+- [Why dead tuples exist](../../explanations/postgresql/mvcc-and-vacuum.md)
+- [Vacuum terms and defaults](../../references/postgresql/operations-reference.md#vacuum)
 - [Official documentation: routine vacuuming](https://www.postgresql.org/docs/18/routine-vacuuming.html)

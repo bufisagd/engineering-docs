@@ -88,7 +88,7 @@ The log confirms the reason. Checkpoints triggered by volume appear as `checkpoi
 sudo sh -c 'grep -h "checkpoint starting" /var/lib/pgsql/18/data/log/*.log | tail -20'
 ```
 
-If many checkpoints are triggered by volume, continue with [Tune WAL size and retention](postgresql-tune-wal-size.md) (advanced).
+If many checkpoints are triggered by volume, continue with [Tune WAL size and retention](tune-wal-size.md) (advanced).
 
 ## 5. Validate
 
@@ -97,7 +97,7 @@ Old files are removed or recycled at a checkpoint. Wait for the next one, or run
 - Repeat step 1: the total should fall towards `max_wal_size`
 - Repeat step 2: no inactive slot should retain a large amount
 
-To stop an abandoned slot from filling the disk again, [limit what slots can retain](postgresql-tune-wal-size.md#2-limit-what-slots-can-retain).
+To stop an abandoned slot from filling the disk again, [limit what slots can retain](tune-wal-size.md#2-limit-what-slots-can-retain).
 
 ## Risks and recovery notes
 
@@ -107,6 +107,6 @@ To stop an abandoned slot from filling the disk again, [limit what slots can ret
 
 ## Related
 
-- [The write-ahead log and checkpoints](../explanations/postgresql-wal-and-checkpoints.md)
-- [WAL terms and defaults](../references/postgresql-operations-reference.md#wal-and-recovery)
+- [The write-ahead log and checkpoints](../../explanations/postgresql/wal-and-checkpoints.md)
+- [WAL terms and defaults](../../references/postgresql/operations-reference.md#wal-and-recovery)
 - [Official documentation: WAL configuration](https://www.postgresql.org/docs/18/wal-configuration.html)

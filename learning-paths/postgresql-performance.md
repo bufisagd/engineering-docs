@@ -90,10 +90,10 @@ Each index makes writes slower and uses space. Every index needs a reason.
 
 | Topic | What to learn | Resource |
 |---|---|---|
-| Memory | `shared_buffers`, `work_mem`, and huge pages | [Size memory and connections](../knowledge/how-to/postgresql-size-memory-and-connections.md), [Enable huge pages](../knowledge/how-to/postgresql-enable-huge-pages.md) |
-| Disk | Measure the disk itself, then how PostgreSQL uses it | [fio](https://fio.readthedocs.io/en/latest/), [Asynchronous I/O](../knowledge/explanations/postgresql-asynchronous-io.md) |
-| WAL and checkpoints | Avoid checkpoints that come too often | [Tune WAL size](../knowledge/how-to/postgresql-tune-wal-size.md) |
-| Vacuum | Keep up with a busy table | [Tune autovacuum](../knowledge/how-to/postgresql-tune-autovacuum.md), [Reclaim table space](../knowledge/how-to/postgresql-reclaim-table-space.md) |
+| Memory | `shared_buffers`, `work_mem`, and huge pages | [Size memory and connections](../knowledge/how-to/postgresql/size-memory-and-connections.md), [Enable huge pages](../knowledge/how-to/postgresql/enable-huge-pages.md) |
+| Disk | Measure the disk itself, then how PostgreSQL uses it | [fio](https://fio.readthedocs.io/en/latest/), [Asynchronous I/O](../knowledge/explanations/postgresql/asynchronous-io.md) |
+| WAL and checkpoints | Avoid checkpoints that come too often | [Tune WAL size](../knowledge/how-to/postgresql/tune-wal-size.md) |
+| Vacuum | Keep up with a busy table | [Tune autovacuum](../knowledge/how-to/postgresql/tune-autovacuum.md), [Reclaim table space](../knowledge/how-to/postgresql/reclaim-table-space.md) |
 
 **Practice:** start with default settings and your baseline load. Find the first bottleneck, remove it, and measure again. Repeat until the hardware is the limit.
 
@@ -104,7 +104,7 @@ Each index makes writes slower and uses space. Every index needs a reason.
 | Topic | What to learn | Resource |
 |---|---|---|
 | Connections | Many clients, few server processes | [PgBouncer features](https://www.pgbouncer.org/features.html), [PgBouncer settings](https://www.pgbouncer.org/config.html) |
-| Locks | Waiting looks like slowness, but the CPU is idle | [Explicit locking](https://www.postgresql.org/docs/18/explicit-locking.html), [Resolve blocking sessions](../knowledge/how-to/postgresql-resolve-blocking-sessions.md) |
+| Locks | Waiting looks like slowness, but the CPU is idle | [Explicit locking](https://www.postgresql.org/docs/18/explicit-locking.html), [Resolve blocking sessions](../knowledge/how-to/postgresql/resolve-blocking-sessions.md) |
 | Large tables | When partitioning helps, and when it does not | [Partitioning](https://www.postgresql.org/docs/18/ddl-partitioning.html) |
 | Reads on replicas | Delay, and cancelled queries | [Hot standby](https://www.postgresql.org/docs/18/hot-standby.html) |
 

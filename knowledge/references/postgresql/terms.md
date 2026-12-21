@@ -11,7 +11,7 @@ last_reviewed:
 
 **Scope:** the words you need first, for PostgreSQL 18. Paths are for PGDG packages on RHEL.
 
-More detail: [Operations reference](postgresql-operations-reference.md) (intermediate) · [Internals reference](postgresql-internals-reference.md) (advanced)
+More detail: [Operations reference](operations-reference.md) (intermediate) · [Internals reference](internals-reference.md) (advanced)
 
 ## Structure
 

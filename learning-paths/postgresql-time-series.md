@@ -47,7 +47,7 @@ DBAs who support monitoring, sensors, payments, or other systems that never stop
 |---|---|---|
 | Time | Use `timestamptz`, and understand time zones | [Date and time types](https://www.postgresql.org/docs/18/datatype-datetime.html) |
 | Fast loading | Many rows at once, with `COPY` or long inserts | [COPY](https://www.postgresql.org/docs/18/sql-copy.html), [Populating a database](https://www.postgresql.org/docs/18/populate.html) |
-| Row size | Column types and order change the size of the table | [Storage internals](../knowledge/explanations/postgresql-storage-internals.md) |
+| Row size | Column types and order change the size of the table | [Storage internals](../knowledge/explanations/postgresql/storage-internals.md) |
 | Late and double data | Devices send data twice, or days later | [INSERT ... ON CONFLICT](https://www.postgresql.org/docs/18/sql-insert.html) |
 
 **Practice:** create readings for 1,000 sensors, one per minute, for 30 days. Compare single inserts, inserts of 1,000 rows, and `COPY`.
@@ -86,7 +86,7 @@ Deleting millions of rows is slow and leaves bloat. Removing a partition takes m
 |---|---|---|
 | TimescaleDB | Automatic partitions, compression, and summaries that update themselves | [First hypertable](https://www.tigerdata.com/docs/build/how-to/your-first-hypertable), [Continuous aggregates](https://www.tigerdata.com/docs/build/continuous-aggregates/create-a-continuous-aggregate) |
 | Licence | Compression and continuous aggregates need the Community Edition. Other cloud providers may not offer it. | [Compare editions](https://www.tigerdata.com/docs/get-started/choose-your-path/timescaledb-editions) |
-| Vacuum and WAL | Constant inserts need attention too | [Tune autovacuum](../knowledge/how-to/postgresql-tune-autovacuum.md), [Tune WAL size](../knowledge/how-to/postgresql-tune-wal-size.md) |
+| Vacuum and WAL | Constant inserts need attention too | [Tune autovacuum](../knowledge/how-to/postgresql/tune-autovacuum.md), [Tune WAL size](../knowledge/how-to/postgresql/tune-wal-size.md) |
 | Upgrades and recovery | One more extension to upgrade, test, and restore | [TimescaleDB upgrades](https://www.tigerdata.com/docs/deploy/self-hosted/upgrades) |
 
 **Practice:** load the same data into TimescaleDB. Compare inserts, queries, disk use, and daily work with your own solution.

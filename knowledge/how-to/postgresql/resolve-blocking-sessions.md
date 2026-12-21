@@ -116,6 +116,6 @@ SELECT pg_reload_conf();
 
 ## Related
 
-- [Row versions and vacuum](../explanations/postgresql-mvcc-and-vacuum.md)
-- [Transaction and lock terms](../references/postgresql-operations-reference.md#transactions-and-locks)
+- [Row versions and vacuum](../../explanations/postgresql/mvcc-and-vacuum.md)
+- [Transaction and lock terms](../../references/postgresql/operations-reference.md#transactions-and-locks)
 - [Official documentation: explicit locking](https://www.postgresql.org/docs/18/explicit-locking.html)

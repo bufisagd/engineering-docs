@@ -17,7 +17,7 @@ last_reviewed:
 
 ## Scope and prerequisites
 
-- `shared_buffers` has its final value: see [Size memory and connections](postgresql-size-memory-and-connections.md)
+- `shared_buffers` has its final value: see [Size memory and connections](size-memory-and-connections.md)
 - `sudo` rights, and approval to restart the service
 - PGDG packages (service `postgresql-18`)
 
@@ -63,5 +63,5 @@ This should return `on`. If it returns `off`, PostgreSQL could not get enough hu
 
 ## Related
 
-- [Processes and memory](../explanations/postgresql-processes-and-memory.md)
+- [Processes and memory](../../explanations/postgresql/processes-and-memory.md)
 - [Official documentation: Linux huge pages](https://www.postgresql.org/docs/18/kernel-resources.html#LINUX-HUGE-PAGES)

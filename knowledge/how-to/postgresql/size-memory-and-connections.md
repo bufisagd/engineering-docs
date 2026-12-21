@@ -133,7 +133,7 @@ To see whether one query spills to disk, run it with `EXPLAIN ANALYZE` (this exe
 
 ## Related
 
-- Next step for large servers: [Enable huge pages](postgresql-enable-huge-pages.md) (advanced)
-- [How PostgreSQL uses memory](../explanations/postgresql-processes-and-memory.md)
-- [Memory parameters and defaults](../references/postgresql-operations-reference.md#memory-and-connections)
+- Next step for large servers: [Enable huge pages](enable-huge-pages.md) (advanced)
+- [How PostgreSQL uses memory](../../explanations/postgresql/processes-and-memory.md)
+- [Memory parameters and defaults](../../references/postgresql/operations-reference.md#memory-and-connections)
 - [Official documentation: resource consumption](https://www.postgresql.org/docs/18/runtime-config-resource.html)

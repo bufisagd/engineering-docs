@@ -17,7 +17,7 @@ last_reviewed:
 
 ## Scope and prerequisites
 
-- You have followed [Diagnose WAL growth](postgresql-diagnose-wal-growth.md)
+- You have followed [Diagnose WAL growth](diagnose-wal-growth.md)
 - A superuser
 - You know how much disk space is free for `pg_wal`
 
@@ -81,6 +81,6 @@ To undo a change, run `ALTER SYSTEM RESET` with the name of the setting, then `S
 
 ## Related
 
-- [The write-ahead log and checkpoints](../explanations/postgresql-wal-and-checkpoints.md)
-- [WAL settings](../references/postgresql-operations-reference.md#wal-and-recovery)
+- [The write-ahead log and checkpoints](../../explanations/postgresql/wal-and-checkpoints.md)
+- [WAL settings](../../references/postgresql/operations-reference.md#wal-and-recovery)
 - [Official documentation: replication settings](https://www.postgresql.org/docs/18/runtime-config-replication.html)

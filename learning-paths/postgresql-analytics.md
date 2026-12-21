@@ -68,7 +68,7 @@ DBAs who support reports, dashboards, or a small data warehouse.
 | Topic | What to learn | Resource |
 |---|---|---|
 | Parallel queries | Let several processes work on one query | [Parallel query](https://www.postgresql.org/docs/18/parallel-query.html) |
-| Memory | More `work_mem` for report users only | [Size memory and connections](../knowledge/how-to/postgresql-size-memory-and-connections.md) |
+| Memory | More `work_mem` for report users only | [Size memory and connections](../knowledge/how-to/postgresql/size-memory-and-connections.md) |
 | Prepared results | Materialized views, refreshed on a schedule | [Materialized views](https://www.postgresql.org/docs/18/rules-materializedviews.html), [REFRESH](https://www.postgresql.org/docs/18/sql-refreshmaterializedview.html) |
 | Column storage | Reads only the columns it needs. DuckDB can run inside PostgreSQL or beside it. | [pg_duckdb](https://github.com/duckdb/pg_duckdb), [DuckDB](https://duckdb.org/docs/) |
 
@@ -81,7 +81,7 @@ DBAs who support reports, dashboards, or a small data warehouse.
 | Topic | What to learn | Resource |
 |---|---|---|
 | Transformations | Keep them in Git, and test the results | [dbt](https://docs.getdbt.com/docs/introduction), [Data tests](https://docs.getdbt.com/docs/build/data-tests) |
-| Continuous changes | Send changes to another system. A stopped reader can fill the disk with WAL. | [Debezium for PostgreSQL](https://debezium.io/documentation/reference/stable/connectors/postgresql.html), [Diagnose WAL growth](../knowledge/how-to/postgresql-diagnose-wal-growth.md) |
+| Continuous changes | Send changes to another system. A stopped reader can fill the disk with WAL. | [Debezium for PostgreSQL](https://debezium.io/documentation/reference/stable/connectors/postgresql.html), [Diagnose WAL growth](../knowledge/how-to/postgresql/diagnose-wal-growth.md) |
 | Several servers | Spread PostgreSQL tables over many servers | [Citus](https://docs.citusdata.com/en/stable/) |
 | Other systems | Analytics databases, and the services in your cloud | [ClickHouse](https://clickhouse.com/docs), [AWS](aws-data-engineer.md), [Google Cloud](gcp-data-engineer.md), [Alibaba Cloud](alibaba-cloud-data-engineer.md) |
 

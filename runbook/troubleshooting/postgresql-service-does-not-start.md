@@ -133,7 +133,7 @@ free -h
 sudo grep -n shared_buffers /var/lib/pgsql/18/data/postgresql.conf /var/lib/pgsql/18/data/postgresql.auto.conf
 ```
 
-Set `shared_buffers` back to its last working value, or to about 25% of RAM. See [Size memory and connections](../../knowledge/how-to/postgresql-size-memory-and-connections.md).
+Set `shared_buffers` back to its last working value, or to about 25% of RAM. See [Size memory and connections](../../knowledge/how-to/postgresql/size-memory-and-connections.md).
 
 ### F. Disk full
 
@@ -143,7 +143,7 @@ df -i /var/lib/pgsql
 sudo du -xh --max-depth=2 /var/lib/pgsql/18 | sort -h | tail
 ```
 
-Make the disk larger, or move files that do **not** belong to PostgreSQL. Do not delete anything inside the data directory. Once the server runs, find the cause: if `pg_wal` is large, see [Diagnose WAL growth](../../knowledge/how-to/postgresql-diagnose-wal-growth.md).
+Make the disk larger, or move files that do **not** belong to PostgreSQL. Do not delete anything inside the data directory. Once the server runs, find the cause: if `pg_wal` is large, see [Diagnose WAL growth](../../knowledge/how-to/postgresql/diagnose-wal-growth.md).
 
 ### G. Lock file exists
 

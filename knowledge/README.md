@@ -65,7 +65,8 @@ last_reviewed: 2026-01-31
 
 Conventions:
 
-- Name files after the topic, without a version: `postgresql-tune-autovacuum.md`. Leave the version out of the title too, and state it in the description and the text.
+- Put each document in the folder of its subject: `how-to/postgresql/`, `tutorials/supabase/`. Tutorials for a learning path also have a folder for each stage. List every new document in the `README.md` of its folder.
+- Name files after the topic, without the subject or a version: `how-to/postgresql/tune-autovacuum.md`. Leave the version out of the title too, and state it in the description and the text.
 - In a page with commands to run, add a visible note while it is a draft. Say what was tested, and on which version.
 - In references, mark what is new or changed in a version with a tag such as **[18]**, and explain the tag at the top. Elsewhere, write "new in version 18".
 

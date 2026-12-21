@@ -11,7 +11,7 @@ last_reviewed:
 
 **Scope:** PostgreSQL 18. Defaults are from the official documentation; your packages or configuration may differ. **[18]** marks what is new or changed in version 18.
 
-See also: [Essential terms](postgresql-terms.md) (beginner) · [Operations reference](postgresql-operations-reference.md) (intermediate)
+See also: [Essential terms](terms.md) (beginner) · [Operations reference](operations-reference.md) (intermediate)
 
 **Contents:** [Storage](#storage) · [Data directory](#data-directory) · [Transaction IDs](#transaction-ids) · [WAL internals](#wal-internals) · [Processes](#processes) · [Asynchronous I/O](#asynchronous-io)
 
@@ -85,7 +85,7 @@ See also: [Essential terms](postgresql-terms.md) (beginner) · [Operations refer
 
 ## Processes
 
-These are in addition to the ones in [Processes and memory](../explanations/postgresql-processes-and-memory.md#background-processes).
+These are in addition to the ones in [Processes and memory](../../explanations/postgresql/processes-and-memory.md#background-processes).
 
 | Process | Runs when |
 |---|---|

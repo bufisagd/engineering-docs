@@ -17,7 +17,7 @@ Allow about 20 minutes.
 
 ## Prerequisites
 
-- The server and the `shop` database from [Set up PostgreSQL on RHEL](postgresql-setup-on-rhel.md)
+- The server and the `shop` database from [Set up PostgreSQL on RHEL](../stage-1/setup-on-rhel.md)
 - Basic SQL: `SELECT` and `UPDATE`
 
 ## Step 1: Find your table on disk
@@ -156,9 +156,11 @@ Open two `psql` sessions. In the first, run `BEGIN;` and update one row, but do 
 
 ## Next steps
 
-- Understand steps 2 and 3: [Row versions and vacuum](../explanations/postgresql-mvcc-and-vacuum.md)
-- Understand step 4: [Processes and memory](../explanations/postgresql-processes-and-memory.md)
-- Solve the situation from the exercise: [Resolve blocking sessions](../how-to/postgresql-resolve-blocking-sessions.md)
+- Understand steps 2 and 3: [Row versions and vacuum](../../../explanations/postgresql/mvcc-and-vacuum.md)
+- Understand step 4: [Processes and memory](../../../explanations/postgresql/processes-and-memory.md)
+- Solve the situation from the exercise: [Resolve blocking sessions](../../../how-to/postgresql/resolve-blocking-sessions.md)
+- All tutorials for this stage: [Stage 3: How PostgreSQL works](README.md)
+- Learning path: [PostgreSQL DBA](../../../../learning-paths/postgresql-dba.md#stage-3-how-postgresql-works), stage 3
 
 ## Sources
 

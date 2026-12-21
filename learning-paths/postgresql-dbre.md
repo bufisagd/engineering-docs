@@ -77,7 +77,7 @@ DBAs who look after many databases, or who want to spend less time on repeated w
 | Terraform | Create cloud resources, and roles and databases | [Tutorials](https://developer.hashicorp.com/terraform/tutorials), [PostgreSQL provider](https://registry.terraform.io/providers/cyrilgdn/postgresql/latest/docs) |
 | Secrets | Keep passwords out of the code | [Vault database secrets](https://developer.hashicorp.com/vault/docs/secrets/databases/postgresql) |
 
-**Practice:** write a playbook for the steps in [Set up PostgreSQL on RHEL](../knowledge/tutorials/postgresql-setup-on-rhel.md). Run it twice, delete the server, and build it again.
+**Practice:** write a playbook for the steps in [Set up PostgreSQL on RHEL](../knowledge/tutorials/postgresql/stage-1/setup-on-rhel.md). Run it twice, delete the server, and build it again.
 
 **You are done when** the second run changes nothing, and a colleague can build the same server without your help.
 

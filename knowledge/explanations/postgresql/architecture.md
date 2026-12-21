@@ -83,12 +83,12 @@ Old versions eventually need to be removed. A background process called **autova
 
 ## Next steps
 
-- Try it: [Set up PostgreSQL on RHEL](../tutorials/postgresql-setup-on-rhel.md)
-- Look up a word: [Essential terms](../references/postgresql-terms.md)
+- Try it: [Set up PostgreSQL on RHEL](../../tutorials/postgresql/stage-1/setup-on-rhel.md)
+- Look up a word: [Essential terms](../../references/postgresql/terms.md)
 - Go deeper (intermediate):
-  - [Processes and memory](postgresql-processes-and-memory.md)
-  - [Row versions and vacuum](postgresql-mvcc-and-vacuum.md)
-  - [The write-ahead log and checkpoints](postgresql-wal-and-checkpoints.md)
+  - [Processes and memory](processes-and-memory.md)
+  - [Row versions and vacuum](mvcc-and-vacuum.md)
+  - [The write-ahead log and checkpoints](wal-and-checkpoints.md)
 
 ## Sources
 

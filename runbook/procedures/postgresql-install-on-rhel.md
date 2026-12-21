@@ -17,7 +17,7 @@ Use this procedure to set up a new, standalone PostgreSQL 18 server.
 
 **Not covered:** backups, monitoring, TLS, replication, upgrades, and data directories outside the default location. Set up backups before you store any data that matters.
 
-New to PostgreSQL? Do the [setup tutorial](../../knowledge/tutorials/postgresql-setup-on-rhel.md) on a practice machine first.
+New to PostgreSQL? Do the [setup tutorial](../../knowledge/tutorials/postgresql/stage-1/setup-on-rhel.md) on a practice machine first.
 
 ## Status, owner, and environment
 
@@ -242,4 +242,4 @@ Stop and contact the DBA on call if step 1 finds an existing installation, or if
 - [PostgreSQL downloads for the Red Hat family](https://www.postgresql.org/download/linux/redhat/)
 - [PostgreSQL 18: initdb](https://www.postgresql.org/docs/18/app-initdb.html)
 - [PostgreSQL 18: pg_hba.conf](https://www.postgresql.org/docs/18/auth-pg-hba-conf.html)
-- Next: [Size memory and connections](../../knowledge/how-to/postgresql-size-memory-and-connections.md)
+- Next: [Size memory and connections](../../knowledge/how-to/postgresql/size-memory-and-connections.md)

@@ -61,9 +61,9 @@ More availability costs more money and more complexity. Start with what the busi
 
 | Topic | What to learn | Resource |
 |---|---|---|
-| Streaming | Build and monitor standbys | [Set up a streaming standby](../knowledge/how-to/postgresql-set-up-streaming-standby.md), [Log-shipping standbys](https://www.postgresql.org/docs/18/warm-standby.html) |
+| Streaming | Build and monitor standbys | [Set up a streaming standby](../knowledge/how-to/postgresql/set-up-streaming-standby.md), [Log-shipping standbys](https://www.postgresql.org/docs/18/warm-standby.html) |
 | Synchronous | What each level of `synchronous_commit` protects, and what it costs | [Replication settings](https://www.postgresql.org/docs/18/runtime-config-replication.html) |
-| Slots | Protect the standby without filling the primary's disk | [Diagnose WAL growth](../knowledge/how-to/postgresql-diagnose-wal-growth.md) |
+| Slots | Protect the standby without filling the primary's disk | [Diagnose WAL growth](../knowledge/how-to/postgresql/diagnose-wal-growth.md) |
 | Return of an old primary | Rejoin it without a full copy | [pg_rewind](https://www.postgresql.org/docs/18/app-pgrewind.html) |
 
 **Practice:** measure write speed with asynchronous and synchronous replication. Then stop the synchronous standby, and see what happens to writes.

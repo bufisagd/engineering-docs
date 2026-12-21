@@ -11,7 +11,7 @@ last_reviewed:
 
 PostgreSQL does not overwrite a row when you update it. It writes a new version, so that people reading the old one are not disturbed. This is called **multiversion concurrency control (MVCC)**. The price is that old versions must be cleaned up, which is the job of **vacuum**.
 
-**Read first:** [PostgreSQL architecture: an overview](postgresql-architecture.md)
+**Read first:** [PostgreSQL architecture: an overview](architecture.md)
 
 ## How an update works
 
@@ -54,9 +54,9 @@ A typical cause is an application that starts a transaction and forgets to finis
 
 ## Related
 
-- Apply it: [Control table bloat](../how-to/postgresql-control-table-bloat.md) and [Resolve blocking sessions](../how-to/postgresql-resolve-blocking-sessions.md)
-- See it yourself: [Explore a running PostgreSQL server](../tutorials/postgresql-explore-running-server.md)
-- Go deeper: [Storage internals](postgresql-storage-internals.md)
+- Apply it: [Control table bloat](../../how-to/postgresql/control-table-bloat.md) and [Resolve blocking sessions](../../how-to/postgresql/resolve-blocking-sessions.md)
+- See it yourself: [Explore a running PostgreSQL server](../../tutorials/postgresql/stage-3/explore-running-server.md)
+- Go deeper: [Storage internals](storage-internals.md)
 
 ## Sources
 

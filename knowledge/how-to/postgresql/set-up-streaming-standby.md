@@ -28,7 +28,7 @@ This guide sets up **asynchronous** replication: if the primary is lost, the mos
 ## Prerequisites
 
 - Two RHEL servers with the same CPU architecture and the same PostgreSQL major version
-- A running primary (see the [setup tutorial](../tutorials/postgresql-setup-on-rhel.md))
+- A running primary (see the [setup tutorial](../../tutorials/postgresql/stage-1/setup-on-rhel.md))
 - `postgresql18-server` and `postgresql18-contrib` installed on the standby, with **no** cluster initialized
 - At least as much disk space on the standby as on the primary
 - Approval to restart the primary, if step 1 requires it
@@ -180,7 +180,7 @@ A write on the standby should fail with `cannot execute ... in a read-only trans
 
 ## Risks and recovery notes
 
-- **A stopped standby can fill the primary's disk.** Its slot retains WAL without limit by default. Monitor it and set a limit: see [Tune WAL size and retention](postgresql-tune-wal-size.md#2-limit-what-slots-can-retain).
+- **A stopped standby can fill the primary's disk.** Its slot retains WAL without limit by default. Monitor it and set a limit: see [Tune WAL size and retention](tune-wal-size.md#2-limit-what-slots-can-retain).
 - **To remove a standby permanently,** stop it, then run `SELECT pg_drop_replication_slot('standby1');` on the primary.
 - **A standby does not replace backups.** It also replays mistakes.
 - **Raise `max_connections` and similar limits on the standby first,** then on the primary. The standby needs values at least as high.
@@ -200,6 +200,6 @@ Then point the applications to the new primary. The old one cannot simply rejoin
 
 ## Related
 
-- [The write-ahead log and checkpoints](../explanations/postgresql-wal-and-checkpoints.md)
-- [Replication terms](../references/postgresql-operations-reference.md#replication)
+- [The write-ahead log and checkpoints](../../explanations/postgresql/wal-and-checkpoints.md)
+- [Replication terms](../../references/postgresql/operations-reference.md#replication)
 - [Official documentation: log-shipping standby servers](https://www.postgresql.org/docs/18/warm-standby.html)

@@ -51,7 +51,9 @@ New database engineers, system administrators, and developers who want to become
 | Rocky Linux | Install it on a VM | [Rocky Linux installation](https://docs.rockylinux.org/guides/installation/) |
 | Basic commands | Files (`ls`, `cp`, `less`, `grep`), permissions (`chmod`, `chown`), packages (`dnf`), services (`systemctl`), logs (`journalctl`), disks (`df`, `du`), network (`ip`, `ss`), remote access (`ssh`) | [The Linux Command Line](https://linuxcommand.org/tlcl.php) (free book) |
 | Bash scripting | Variables, conditions, loops, exit codes, `cron` | Same book, part 4 |
-| PostgreSQL | Install it and connect | [Set up PostgreSQL on RHEL](../knowledge/tutorials/postgresql-setup-on-rhel.md) (also works on Rocky Linux) |
+| PostgreSQL | Install it and connect | [Set up PostgreSQL on RHEL](../knowledge/tutorials/postgresql/stage-1/setup-on-rhel.md) (also works on Rocky Linux) |
+
+**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/postgresql/stage-1/README.md) teach the PostgreSQL topic step by step.
 
 **Practice:** write a Bash script that reports disk usage and whether PostgreSQL is running. Run it every hour with `cron`.
 
@@ -61,7 +63,7 @@ New database engineers, system administrators, and developers who want to become
 
 | Topic | What to learn | Resource |
 |---|---|---|
-| Architecture | The main parts, and what happens when you read or write | [Architecture overview](../knowledge/explanations/postgresql-architecture.md), [Essential terms](../knowledge/references/postgresql-terms.md) |
+| Architecture | The main parts, and what happens when you read or write | [Architecture overview](../knowledge/explanations/postgresql/architecture.md), [Essential terms](../knowledge/references/postgresql/terms.md) |
 | Objects | Databases, schemas, tables, constraints, views, sequences, indexes | [Data definition](https://www.postgresql.org/docs/18/ddl.html) |
 | Queries | `SELECT`, joins, aggregates, subqueries, changing data | [PostgreSQL Exercises](https://pgexercises.com/) |
 | Functions and operators | Text, date, number, and JSON functions | [Functions and operators](https://www.postgresql.org/docs/18/functions.html) |
@@ -76,13 +78,15 @@ New database engineers, system administrators, and developers who want to become
 
 | Topic | What to learn | Resource |
 |---|---|---|
-| ACID | How PostgreSQL keeps transactions safe: atomicity, consistency, isolation, durability | [Transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html), [WAL and checkpoints](../knowledge/explanations/postgresql-wal-and-checkpoints.md) |
-| MVCC | Row versions and snapshots | [Row versions and vacuum](../knowledge/explanations/postgresql-mvcc-and-vacuum.md) |
-| Locks | Who blocks whom, and deadlocks | [Resolve blocking sessions](../knowledge/how-to/postgresql-resolve-blocking-sessions.md) |
+| ACID | How PostgreSQL keeps transactions safe: atomicity, consistency, isolation, durability | [Transaction isolation](https://www.postgresql.org/docs/18/transaction-iso.html), [WAL and checkpoints](../knowledge/explanations/postgresql/wal-and-checkpoints.md) |
+| MVCC | Row versions and snapshots | [Row versions and vacuum](../knowledge/explanations/postgresql/mvcc-and-vacuum.md) |
+| Locks | Who blocks whom, and deadlocks | [Resolve blocking sessions](../knowledge/how-to/postgresql/resolve-blocking-sessions.md) |
 | Routine maintenance | `VACUUM`, `ANALYZE`, `REINDEX`, autovacuum | [Routine maintenance](https://www.postgresql.org/docs/18/maintenance.html) |
-| `postgresql.conf` | Main settings, and reload versus restart | [Processes and memory](../knowledge/explanations/postgresql-processes-and-memory.md), [Operations reference](../knowledge/references/postgresql-operations-reference.md) |
+| `postgresql.conf` | Main settings, and reload versus restart | [Processes and memory](../knowledge/explanations/postgresql/processes-and-memory.md), [Operations reference](../knowledge/references/postgresql/operations-reference.md) |
 
-**Practice:** do the tutorial [Explore a running PostgreSQL server](../knowledge/tutorials/postgresql-explore-running-server.md), including its exercise.
+**Tutorials:** [Stage 3 tutorials](../knowledge/tutorials/postgresql/stage-3/README.md) contain the practice task of this stage.
+
+**Practice:** do the tutorial [Explore a running PostgreSQL server](../knowledge/tutorials/postgresql/stage-3/explore-running-server.md), including its exercise.
 
 **You are done when** you can explain, with a demonstration, why a table grows after many updates and what one forgotten transaction does to vacuum.
 
@@ -108,9 +112,9 @@ New database engineers, system administrators, and developers who want to become
 | Query optimization | Read `EXPLAIN ANALYZE`, choose indexes | [Using EXPLAIN](https://www.postgresql.org/docs/18/using-explain.html), [Use The Index, Luke](https://use-the-index-luke.com/) |
 | Finding slow queries | `pg_stat_statements`, `auto_explain`, pgBadger | [pg_stat_statements](https://www.postgresql.org/docs/18/pgstatstatements.html), [auto_explain](https://www.postgresql.org/docs/18/auto-explain.html), [pgBadger](https://github.com/darold/pgbadger) |
 | System tools | CPU, memory, and disk with `top` and `sar` | [sysstat](https://github.com/sysstat/sysstat) |
-| Memory | `shared_buffers`, `work_mem`, and warming the cache with `pg_prewarm` | [Size memory and connections](../knowledge/how-to/postgresql-size-memory-and-connections.md), [pg_prewarm](https://www.postgresql.org/docs/18/pgprewarm.html) |
+| Memory | `shared_buffers`, `work_mem`, and warming the cache with `pg_prewarm` | [Size memory and connections](../knowledge/how-to/postgresql/size-memory-and-connections.md), [pg_prewarm](https://www.postgresql.org/docs/18/pgprewarm.html) |
 | Connection pooling | Why and how to use PgBouncer | [PgBouncer](https://www.pgbouncer.org/) |
-| Bloat | Estimate it, then remove it with `pg_repack` | [Control table bloat](../knowledge/how-to/postgresql-control-table-bloat.md), [Bloat estimation queries](https://github.com/ioguix/pgsql-bloat-estimation), [pg_repack](https://github.com/reorg/pg_repack) |
+| Bloat | Estimate it, then remove it with `pg_repack` | [Control table bloat](../knowledge/how-to/postgresql/control-table-bloat.md), [Bloat estimation queries](https://github.com/ioguix/pgsql-bloat-estimation), [pg_repack](https://github.com/reorg/pg_repack) |
 
 **Practice:** generate load with `pgbench`. Find the slowest query with pgBadger, improve it, and measure the difference.
 
@@ -136,9 +140,9 @@ You do not need to be an expert here, but you should be able to support develope
 
 | Topic | What to learn | Resource |
 |---|---|---|
-| WAL and WAL archiving | Why WAL makes recovery and replication possible | [WAL and checkpoints](../knowledge/explanations/postgresql-wal-and-checkpoints.md), [Continuous archiving](https://www.postgresql.org/docs/18/continuous-archiving.html) |
+| WAL and WAL archiving | Why WAL makes recovery and replication possible | [WAL and checkpoints](../knowledge/explanations/postgresql/wal-and-checkpoints.md), [Continuous archiving](https://www.postgresql.org/docs/18/continuous-archiving.html) |
 | Physical backup | Point-in-time recovery (PITR), for example with pgBackRest | [pgBackRest](https://pgbackrest.org/) |
-| Streaming replication and slots | Build a standby, and know the risk of abandoned slots | [Set up a streaming standby](../knowledge/how-to/postgresql-set-up-streaming-standby.md), [Diagnose WAL growth](../knowledge/how-to/postgresql-diagnose-wal-growth.md) |
+| Streaming replication and slots | Build a standby, and know the risk of abandoned slots | [Set up a streaming standby](../knowledge/how-to/postgresql/set-up-streaming-standby.md), [Diagnose WAL growth](../knowledge/how-to/postgresql/diagnose-wal-growth.md) |
 | Logical replication | Copy selected tables to another server | [Logical replication](https://www.postgresql.org/docs/18/logical-replication.html) |
 | Automatic failover | Patroni with etcd | [Patroni](https://patroni.readthedocs.io/en/latest/), [etcd](https://etcd.io/docs/) |
 | Automation | Install your servers with Ansible (shared with system administrators) | [Getting started with Ansible](https://docs.ansible.com/projects/ansible/latest/getting_started/index.html) |

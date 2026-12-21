@@ -19,7 +19,7 @@ Most tables reuse their free space, so you usually do not need this. If the tabl
 
 ## Scope and prerequisites
 
-- You have followed [Control table bloat](postgresql-control-table-bloat.md), so that the bloat does not simply return
+- You have followed [Control table bloat](control-table-bloat.md), so that the bloat does not simply return
 - The table owner or a superuser
 - Free disk space for a second copy of the table or index
 - For a table: an approved maintenance window
@@ -86,6 +86,6 @@ This should return no rows.
 
 ## Related
 
-- [Storage internals](../explanations/postgresql-storage-internals.md)
+- [Storage internals](../../explanations/postgresql/storage-internals.md)
 - [Official documentation: VACUUM](https://www.postgresql.org/docs/18/sql-vacuum.html)
 - [Official documentation: REINDEX](https://www.postgresql.org/docs/18/sql-reindex.html)

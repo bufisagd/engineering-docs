@@ -11,7 +11,7 @@ last_reviewed:
 
 PostgreSQL gives each connection its own process, and all processes share one area of memory. This explains why connections are expensive, and why a small memory setting can use a lot of RAM.
 
-**Read first:** [PostgreSQL architecture: an overview](postgresql-architecture.md)
+**Read first:** [PostgreSQL architecture: an overview](architecture.md)
 
 ## One backend per connection
 
@@ -70,9 +70,9 @@ The planner relies on statistics about your data. If they are out of date, it ca
 
 ## Related
 
-- Apply it: [Size memory and connections](../how-to/postgresql-size-memory-and-connections.md)
-- Look up settings: [Operations reference](../references/postgresql-operations-reference.md)
-- Go deeper: [Asynchronous I/O](postgresql-asynchronous-io.md)
+- Apply it: [Size memory and connections](../../how-to/postgresql/size-memory-and-connections.md)
+- Look up settings: [Operations reference](../../references/postgresql/operations-reference.md)
+- Go deeper: [Asynchronous I/O](asynchronous-io.md)
 
 ## Sources
 

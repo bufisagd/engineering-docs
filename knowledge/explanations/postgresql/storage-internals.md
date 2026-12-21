@@ -11,7 +11,7 @@ last_reviewed:
 
 A table is a file made of 8 kB pages. How PostgreSQL arranges rows in those pages explains several things you may notice in production: why one extra index slows down updates, why large values behave differently, and why old tables still need vacuuming.
 
-**Read first:** [Row versions and vacuum](postgresql-mvcc-and-vacuum.md)
+**Read first:** [Row versions and vacuum](mvcc-and-vacuum.md)
 
 ## Inside a page
 
@@ -72,8 +72,8 @@ In version 18, normal vacuums also freeze some pages early. This spreads out wor
 
 ## Related
 
-- Apply it: [Tune autovacuum](../how-to/postgresql-tune-autovacuum.md) and [Reclaim table space](../how-to/postgresql-reclaim-table-space.md)
-- Look up terms: [Internals reference](../references/postgresql-internals-reference.md)
+- Apply it: [Tune autovacuum](../../how-to/postgresql/tune-autovacuum.md) and [Reclaim table space](../../how-to/postgresql/reclaim-table-space.md)
+- Look up terms: [Internals reference](../../references/postgresql/internals-reference.md)
 
 ## Sources
 

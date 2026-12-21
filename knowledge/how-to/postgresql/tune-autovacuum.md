@@ -17,7 +17,7 @@ last_reviewed:
 
 ## Scope and prerequisites
 
-- You have followed [Control table bloat](postgresql-control-table-bloat.md). Tuning does not help while an old transaction or slot holds vacuum back.
+- You have followed [Control table bloat](control-table-bloat.md). Tuning does not help while an old transaction or slot holds vacuum back.
 - The table owner for step 1, a superuser for step 2
 
 The examples use a table named `orders`.
@@ -77,6 +77,6 @@ Also watch storage load. If vacuum now slows down queries, lower `autovacuum_vac
 
 ## Related
 
-- [Row versions and vacuum](../explanations/postgresql-mvcc-and-vacuum.md)
-- [Vacuum settings and defaults](../references/postgresql-operations-reference.md#vacuum)
+- [Row versions and vacuum](../../explanations/postgresql/mvcc-and-vacuum.md)
+- [Vacuum settings and defaults](../../references/postgresql/operations-reference.md#vacuum)
 - [Official documentation: vacuuming settings](https://www.postgresql.org/docs/18/runtime-config-vacuum.html)

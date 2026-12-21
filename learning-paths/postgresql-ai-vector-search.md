@@ -86,7 +86,7 @@ Without an index, pgvector checks every row and is always right. That is often f
 
 | Topic | What to learn | Resource |
 |---|---|---|
-| Memory | An index works best when it fits in memory. Smaller vector types save space. | [Scaling](https://github.com/pgvector/pgvector#scaling), [Size memory and connections](../knowledge/how-to/postgresql-size-memory-and-connections.md) |
+| Memory | An index works best when it fits in memory. Smaller vector types save space. | [Scaling](https://github.com/pgvector/pgvector#scaling), [Size memory and connections](../knowledge/how-to/postgresql/size-memory-and-connections.md) |
 | Builds | Faster builds, and how to follow them | [Index build time](https://github.com/pgvector/pgvector#index-build-time), [Progress reporting](https://www.postgresql.org/docs/18/progress-reporting.html) |
 | Maintenance | Vacuum can be slow on HNSW indexes | [Vacuuming](https://github.com/pgvector/pgvector#vacuuming) |
 | A new model | Embeddings from two models cannot be compared. You must create all of them again. | [Parallel change](https://martinfowler.com/bliki/ParallelChange.html) |

@@ -22,8 +22,6 @@ They should be structured for scanning, not written as a long narrative.
 
 ## Table of Contents
 
-| Level | Document | About |
-|---|---|---|
-| Beginner | [PostgreSQL essential terms](postgresql-terms.md) | The essential PostgreSQL 18 terms for newcomers, with the main RHEL paths and commands. |
-| Intermediate | [PostgreSQL operations reference](postgresql-operations-reference.md) | Terms, default settings, and monitoring views for operating PostgreSQL 18 day to day. |
-| Advanced | [PostgreSQL internals reference](postgresql-internals-reference.md) | Terms, files, processes, and settings for the storage, transaction, and I/O internals of PostgreSQL 18. |
+### PostgreSQL
+
+PostgreSQL terms, settings, and views to look up: [PostgreSQL references](postgresql/README.md).
