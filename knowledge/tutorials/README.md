@@ -35,3 +35,11 @@ Tutorials for the Google Cloud learning paths are grouped by path and stage, one
 ### Supabase
 
 Tutorials for the Supabase learning path are grouped by stage, one tutorial per topic: [Supabase tutorials](supabase/README.md).
+
+### Oracle Database
+
+Beginner tutorials for the first stage of the Oracle Database learning path, one tutorial per topic: [Oracle Database tutorials](oracle/README.md).
+
+### Microsoft SQL Server
+
+Beginner tutorials for the first stage of the Microsoft SQL Server learning path, one tutorial per topic: [Microsoft SQL Server tutorials](sql-server/README.md).

@@ -50,6 +50,8 @@ Database engineers who will look after Oracle databases, or migrate away from th
 | SQL | How Oracle SQL differs. For example, an empty string is `NULL`. | [SQL language reference](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/) |
 | Licensing | Which features cost extra | [Licensing manual](https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/) |
 
+**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/oracle/stage-1/README.md) teach each topic step by step.
+
 **Practice:** start the database, connect with `sqlplus` or SQLcl, and create a user with two tables.
 
 **You are done when** you can connect to the right pluggable database, and explain how it differs from the container database.

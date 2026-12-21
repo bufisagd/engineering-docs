@@ -49,6 +49,8 @@ Database engineers who will look after SQL Server.
 | T-SQL | Create objects, and query them | [T-SQL tutorial](https://learn.microsoft.com/en-us/sql/t-sql/tutorial-writing-transact-sql-statements) |
 | System databases | What `master`, `model`, `msdb`, and `tempdb` are for | [System databases](https://learn.microsoft.com/en-us/sql/relational-databases/databases/system-databases) |
 
+**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/sql-server/stage-1/README.md) teach each topic step by step.
+
 **Practice:** install SQL Server, and create a small shop database with data.
 
 **You are done when** you can connect with `sqlcmd`, and say what each system database does.
