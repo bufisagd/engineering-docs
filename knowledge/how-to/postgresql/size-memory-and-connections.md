@@ -7,7 +7,7 @@ topics: [postgresql, configuration, performance]
 last_reviewed:
 ---
 
-# Size memory and connections in PostgreSQL
+# Size memory and connections
 
 **Use case:** you are configuring a new server, or an existing one runs out of memory, refuses connections, or writes many temporary files.
 
@@ -87,11 +87,11 @@ ALTER SYSTEM SET work_mem             = '32MB';
 sudo systemctl restart postgresql-18
 ```
 
-If the server does not start, read `sudo journalctl -u postgresql-18` and the server log. To undo a setting while the server is down, remove its line from `/var/lib/pgsql/18/data/postgresql.auto.conf`. This is the one case where editing that file by hand is justified.
+If the server doesn't start, read `sudo journalctl -u postgresql-18` and the server log. To undo a setting while the server is down, remove its line from `/var/lib/pgsql/18/data/postgresql.auto.conf`. This is the one case where editing that file by hand is justified.
 
 ## 5. Give heavy jobs more memory separately
 
-Do not raise `work_mem` for everyone because of one report. Set it for a single role:
+Don't raise `work_mem` for everyone because of one report. Set it for a single role:
 
 ```sql
 ALTER ROLE reporting_user SET work_mem = '256MB';
@@ -123,7 +123,7 @@ After a period of normal load, check:
 | `free -h` | Plenty of `available` memory, little swap in use | Lower `work_mem` or the number of connections |
 | `sudo journalctl -k \| grep -i "out of memory"` | No output | Lower `work_mem` first |
 
-To see whether one query spills to disk, run it with `EXPLAIN ANALYZE` (this executes the query). `Sort Method: external merge  Disk:` means it did not fit in `work_mem`.
+To see whether one query spills to disk, run it with `EXPLAIN ANALYZE` (this executes the query). `Sort Method: external merge  Disk:` means it didn't fit in `work_mem`.
 
 ## Risks and recovery notes
 

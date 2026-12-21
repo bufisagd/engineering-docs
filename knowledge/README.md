@@ -65,9 +65,11 @@ last_reviewed: 2026-01-31
 
 Conventions:
 
-- Put each document in the folder of its subject: `how-to/postgresql/`, `tutorials/supabase/`. Tutorials for a learning path also have a folder for each stage. List every new document in the `README.md` of its folder.
+- Put each document in the folder of its subject: `how-to/postgresql/`, `tutorials/supabase/`. Don't create folders for the stages of a learning path. Instead, list every new document in the `README.md` of its folder, under a heading for its stage. A document that is useful in several stages is listed in the first one that needs it.
 - Name files after the topic, without the subject or a version: `how-to/postgresql/tune-autovacuum.md`. Leave the version out of the title too, and state it in the description and the text.
-- In a page with commands to run, add a visible note while it is a draft. Say what was tested, and on which version.
+- While a document is a draft, add a visible note at the top: `> **Status: draft.** ...`. Say what was tested, and on which version, or that it is based on the documentation only.
+- Use the same section names as the other documents of that type, and leave out a section only if it has nothing to say. Explanations end with *Common misunderstandings*, *Related*, and *Sources*. How-to guides have *Scope and prerequisites*, numbered steps with *Validate* near the end, *Risks and recovery notes*, and *Related*. Tutorials end with *What you learned*, *Exercise*, *Next steps*, and *Sources*.
+- Use American spelling, such as "behavior" and "license".
 - In references, mark what is new or changed in a version with a tag such as **[18]**, and explain the tag at the top. Elsewhere, write "new in version 18".
 
 Write each document for **one level**. If part of it needs much more knowledge than the rest, move that part to its own document and link to it.

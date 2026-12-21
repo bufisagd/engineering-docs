@@ -67,7 +67,7 @@ Engineers who are new to Google Cloud: database engineers, data engineers, devel
 | Billing | Billing accounts, budgets, and alerts. An alert warns you, but does not stop the spending. | [Budgets](https://docs.cloud.google.com/billing/docs/how-to/budgets) |
 | Cost visibility | Labels on resources, and exporting billing data to BigQuery | [Labels](https://docs.cloud.google.com/resource-manager/docs/labels-overview), [Billing export](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery) |
 
-**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/gcp/foundations/stage-1/README.md) teach each topic step by step.
+**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/gcp/foundations/README.md#stage-1-projects-and-cost) teach each topic step by step.
 
 **Practice:** create two projects, one for development and one for production, with a label for your team. Set a budget alert on each, and turn on the billing export.
 
@@ -85,7 +85,7 @@ Engineers who are new to Google Cloud: database engineers, data engineers, devel
 | Least privilege | Find roles that are granted but not used | [Role recommendations](https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview) |
 | Guardrails | Organization policies, such as allowed regions or no service account keys | [Organization Policy](https://docs.cloud.google.com/resource-manager/docs/organization-policy/overview) |
 
-**Tutorials:** [Stage 2 tutorials](../knowledge/tutorials/gcp/foundations/stage-2/README.md) teach each topic step by step.
+**Tutorials:** [Stage 2 tutorials](../knowledge/tutorials/gcp/foundations/README.md#stage-2-identity-and-access) teach each topic step by step.
 
 **Practice:** create a group that can only view resources, and a service account that can only write objects to one bucket. Use impersonation to act as the service account from your own login, without creating a key.
 
@@ -104,7 +104,7 @@ Engineers who are new to Google Cloud: database engineers, data engineers, devel
 | Shared networks | One network used by many projects | [Shared VPC](https://docs.cloud.google.com/vpc/docs/shared-vpc) |
 | Name resolution | Private DNS zones | [Cloud DNS](https://docs.cloud.google.com/dns/docs/overview) |
 
-**Tutorials:** [Stage 3 tutorials](../knowledge/tutorials/gcp/foundations/stage-3/README.md) teach each topic step by step.
+**Tutorials:** [Stage 3 tutorials](../knowledge/tutorials/gcp/foundations/README.md#stage-3-networking) teach each topic step by step.
 
 **Practice:** build a custom VPC with one private subnet and no default firewall rules. Add Cloud NAT and a firewall rule that allows SSH only through IAP.
 
@@ -122,7 +122,7 @@ You will not run applications in the role paths, but you need a VM to connect fr
 | Small jobs | Run a container on demand or on a schedule | [Cloud Run](https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run), [Cloud Scheduler](https://docs.cloud.google.com/scheduler/docs/overview) |
 | Containers | When teams use Kubernetes, and what it changes | [GKE overview](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview) |
 
-**Tutorials:** [Stage 4 tutorials](../knowledge/tutorials/gcp/foundations/stage-4/README.md) teach each topic step by step.
+**Tutorials:** [Stage 4 tutorials](../knowledge/tutorials/gcp/foundations/README.md#stage-4-compute-and-storage-basics) teach each topic step by step.
 
 **Practice:** in the network from stage 3, create a VM that writes a file to a bucket every hour through its service account. Add a lifecycle rule that deletes files older than seven days. Then do the same as a Cloud Run job on a schedule.
 
@@ -139,7 +139,7 @@ You will not run applications in the role paths, but you need a VM to connect fr
 | Alerts | Alert policies and notification channels | [Alerting](https://docs.cloud.google.com/monitoring/alerts) |
 | Uptime | Check from outside that a service answers | [Uptime checks](https://docs.cloud.google.com/monitoring/uptime-checks) |
 
-**Tutorials:** [Stage 5 tutorials](../knowledge/tutorials/gcp/foundations/stage-5/README.md) teach each topic step by step.
+**Tutorials:** [Stage 5 tutorials](../knowledge/tutorials/gcp/foundations/README.md#stage-5-logging-and-monitoring) teach each topic step by step.
 
 **Practice:** build a dashboard for the VM from stage 4 with CPU, disk, and network. Add an alert that emails you when CPU stays above 80% for five minutes, and trigger it. Find the audit log entry that shows who created the VM.
 
@@ -155,7 +155,7 @@ You will not run applications in the role paths, but you need a VM to connect fr
 | Perimeters | Stop data from leaving a set of projects, even with valid credentials | [VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview) |
 | Shared responsibility | What Google secures, and what is still yours | [Shared responsibility](https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate) |
 
-**Tutorials:** [Stage 6 tutorials](../knowledge/tutorials/gcp/foundations/stage-6/README.md) teach each topic step by step.
+**Tutorials:** [Stage 6 tutorials](../knowledge/tutorials/gcp/foundations/README.md#stage-6-security-basics) teach each topic step by step.
 
 **Practice:** store a password in Secret Manager, and read it from the Cloud Run job of stage 4 without putting it in the code or the job settings. Review the findings in Security Command Center for your project, and fix one.
 
@@ -174,7 +174,7 @@ Everything in stages 1 to 6 was made by hand. In production, it is made from cod
 | Foundations at scale | How large companies set up their organization | [Enterprise foundations blueprint](https://docs.cloud.google.com/architecture/security-foundations) |
 | Design review | Check a design for reliability, security, cost, and operations | [Well-Architected Framework](https://docs.cloud.google.com/architecture/framework) |
 
-**Tutorials:** [Stage 7 tutorials](../knowledge/tutorials/gcp/foundations/stage-7/README.md) teach each topic step by step.
+**Tutorials:** [Stage 7 tutorials](../knowledge/tutorials/gcp/foundations/README.md#stage-7-infrastructure-as-code) teach each topic step by step.
 
 **Practice:** rebuild the network, VM, bucket, and secret from stages 3 to 6 with Terraform, with the state in a bucket. Change one setting through a pull request that shows the plan.
 

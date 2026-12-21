@@ -11,6 +11,8 @@ last_reviewed:
 
 The write-ahead log (WAL) is how PostgreSQL keeps your data safe without making every commit slow. It follows one rule: **a change must be in the log on disk before the changed data may be written to its data file.**
 
+> **Status: draft.** Based on the official PostgreSQL 18 documentation. Not yet reviewed by a second person.
+
 **Read first:** [PostgreSQL architecture: an overview](architecture.md)
 
 ## What a commit waits for
@@ -48,9 +50,9 @@ A **replication slot** keeps the log until its **consumer**, such as a standby, 
 
 ## Trading safety for speed
 
-With `synchronous_commit = off`, a commit does not wait for the log to reach the disk. A crash may then lose the most recent transactions, but it does not corrupt the database.
+With `synchronous_commit = off`, a commit doesn't wait for the log to reach the disk. A crash may then lose the most recent transactions, but it doesn't corrupt the database.
 
-## Common misconceptions
+## Common misunderstandings
 
 - **"A commit writes my row to the table file."** It writes the log. The table file comes later.
 - **"`pg_wal` holds log files, so I can delete them."** They are needed for recovery. Deleting them can destroy the database.

@@ -38,7 +38,7 @@ Database engineers who know SQL and are new to distributed databases.
 | [4](#stage-4-security-and-backup) | Security and backup | Intermediate |
 | [5](#stage-5-running-in-production) | Running in production | Advanced |
 
-> **Practice only on your own computer or VMs**, with invented data, never on shared or production servers. Self-hosted clusters may need a licence key, so read the [licensing FAQ](https://docs.cockroachlabs.com/docs/stable/licensing-faqs) first.
+> **Practice only on your own computer or VMs**, with invented data, never on shared or production servers. Self-hosted clusters may need a license key, so read the [licensing FAQ](https://docs.cockroachlabs.com/docs/stable/licensing-faqs) first.
 
 ## Stage 1: First steps
 

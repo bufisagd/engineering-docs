@@ -7,7 +7,7 @@ topics: [postgresql, rhel, replication]
 last_reviewed:
 ---
 
-# Set up a streaming replication standby in PostgreSQL
+# Set up a streaming replication standby
 
 **Use case:** you need a second server that can take over if the primary fails, or that can serve read-only queries.
 
@@ -17,7 +17,7 @@ last_reviewed:
 
 ## Scope and assumptions
 
-This guide sets up **asynchronous** replication: if the primary is lost, the most recent transactions may be lost too. It does not cover automatic failover, which needs an extra tool such as Patroni.
+This guide sets up **asynchronous** replication: if the primary is lost, the most recent transactions may be lost too. It doesn't cover automatic failover, which needs an extra tool such as Patroni.
 
 | Placeholder | Meaning | Example |
 |---|---|---|
@@ -28,7 +28,7 @@ This guide sets up **asynchronous** replication: if the primary is lost, the mos
 ## Prerequisites
 
 - Two RHEL servers with the same CPU architecture and the same PostgreSQL major version
-- A running primary (see the [setup tutorial](../../tutorials/postgresql/stage-1/setup-on-rhel.md))
+- A running primary (see the [setup tutorial](../../tutorials/postgresql/setup-on-rhel.md))
 - `postgresql18-server` and `postgresql18-contrib` installed on the standby, with **no** cluster initialized
 - At least as much disk space on the standby as on the primary
 - Approval to restart the primary, if step 1 requires it
@@ -76,7 +76,7 @@ SELECT pg_reload_conf();
 SELECT line_number, error FROM pg_hba_file_rules WHERE error IS NOT NULL;
 ```
 
-The second query should return no rows. This setup does not force encryption. If the network is not trusted, configure TLS and use `hostssl` instead of `host`.
+The second query should return no rows. This setup doesn't force encryption. If the network isn't trusted, configure TLS and use `hostssl` instead of `host`.
 
 ### 4. Open the firewall for the standby
 
@@ -95,7 +95,7 @@ Open a shell as `postgres`:
 sudo -iu postgres
 ```
 
-Create `~/.pgpass` with an editor, so that the password does not enter your shell history. It needs one line:
+Create `~/.pgpass` with an editor, so that the password doesn't enter your shell history. It needs one line:
 
 ```text
 192.0.2.10:5432:replication:replicator:YOUR_PASSWORD
@@ -113,7 +113,7 @@ PostgreSQL ignores this file if other users can read it.
 ls -A /var/lib/pgsql/18/data
 ```
 
-This should print nothing. If it lists files, **stop** and find out what they are. Do not delete them until you are sure that you are on the standby and that nobody needs the data.
+This should print nothing. If it lists files, **stop** and find out what they are. Don't delete them until you are sure that you are on the standby and that nobody needs the data.
 
 ### 7. Copy the primary
 
@@ -182,12 +182,12 @@ A write on the standby should fail with `cannot execute ... in a read-only trans
 
 - **A stopped standby can fill the primary's disk.** Its slot retains WAL without limit by default. Monitor it and set a limit: see [Tune WAL size and retention](tune-wal-size.md#2-limit-what-slots-can-retain).
 - **To remove a standby permanently,** stop it, then run `SELECT pg_drop_replication_slot('standby1');` on the primary.
-- **A standby does not replace backups.** It also replays mistakes.
+- **A standby doesn't replace backups.** It also replays mistakes.
 - **Raise `max_connections` and similar limits on the standby first,** then on the primary. The standby needs values at least as high.
 
 ### Promote the standby
 
-> **Warning:** make sure that the old primary is stopped and cannot restart. If both accept writes, their data diverges and cannot be merged automatically.
+> **Warning:** make sure that the old primary is stopped and can't restart. If both accept writes, their data diverges and can't be merged automatically.
 
 On the standby:
 
@@ -196,7 +196,7 @@ SELECT pg_promote();
 SELECT pg_is_in_recovery();   -- should now return f
 ```
 
-Then point the applications to the new primary. The old one cannot simply rejoin. Rebuild it as a standby, or use `pg_rewind`.
+Then point the applications to the new primary. The old one can't simply rejoin. Rebuild it as a standby, or use `pg_rewind`.
 
 ## Related
 

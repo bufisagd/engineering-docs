@@ -91,7 +91,7 @@ Database engineers who are new to graph databases.
 
 ## Stage 5: Running in production
 
-You need an Enterprise licence or trial for the cluster. Without one, read and discuss that part.
+You need an Enterprise license or trial for the cluster. Without one, read and discuss that part.
 
 | Topic | What to learn | Resource |
 |---|---|---|

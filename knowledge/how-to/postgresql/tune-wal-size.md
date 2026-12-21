@@ -7,13 +7,13 @@ topics: [postgresql, wal, replication, configuration, performance]
 last_reviewed:
 ---
 
-# Tune WAL size and retention in PostgreSQL
+# Tune WAL size and retention
 
-**Use case:** checkpoints run too often, or you want to be sure that a replication slot cannot fill the disk.
+**Use case:** checkpoints run too often, or you want to be sure that a replication slot can't fill the disk.
 
 **Outcome:** most checkpoints run on schedule, and WAL growth has a limit.
 
-> **Status: draft.** Written for PostgreSQL 18. The SQL was tested on version 16, except for `pg_stat_checkpointer` and `idle_replication_slot_timeout`, which do not exist there. Validate on a test system before production use.
+> **Status: draft.** Written for PostgreSQL 18. The SQL was tested on version 16, except for `pg_stat_checkpointer` and `idle_replication_slot_timeout`, which don't exist there. Validate on a test system before production use.
 
 ## Scope and prerequisites
 

@@ -7,9 +7,11 @@ topics: [postgresql, architecture, storage, configuration]
 last_reviewed:
 ---
 
-# PostgreSQL internals reference
+# Internals reference
 
 **Scope:** PostgreSQL 18. Defaults are from the official documentation; your packages or configuration may differ. **[18]** marks what is new or changed in version 18.
+
+> **Status: draft.** Based on the official PostgreSQL 18 documentation. Not yet reviewed by a second person.
 
 See also: [Essential terms](terms.md) (beginner) · [Operations reference](operations-reference.md) (intermediate)
 
@@ -58,7 +60,7 @@ See also: [Essential terms](terms.md) (beginner) · [Operations reference](opera
 | XID | A 32-bit number given to a transaction that writes. |
 | `xmin` | The XID that created a tuple. |
 | `xmax` | The XID that deleted, replaced, or locked a tuple. 0 if none. |
-| xmin horizon | The oldest XID that may still matter to a snapshot. Vacuum cannot remove tuples that died after it. |
+| xmin horizon | The oldest XID that may still matter to a snapshot. Vacuum can't remove tuples that died after it. |
 | Freezing | Marks old tuples as visible to everyone, so that XIDs can be reused. |
 | Wraparound | Running out of usable XIDs because old tuples were not frozen. PostgreSQL then refuses commands that need a new XID. |
 

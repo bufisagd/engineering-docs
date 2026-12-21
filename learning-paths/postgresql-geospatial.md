@@ -82,7 +82,7 @@ Functions change between versions, and many older articles use functions that no
 | Shapes | Points, lines, polygons, and collections of them | [Geometries](https://postgis.net/workshops/postgis-intro/geometries.html) |
 | Tables | Declare the shape type and SRID in the column, such as `geometry(Point, 4326)` | [Data management](https://postgis.net/docs/using_postgis_dbmanagement.html) |
 | Loading data | Files from other systems | [Loading spatial data](https://postgis.net/workshops/postgis-intro/loading_data.html), [ogr2ogr](https://gdal.org/en/stable/programs/ogr2ogr.html) |
-| Open data | Roads and buildings for a country or region. Read the licence first. | [OpenStreetMap extracts](https://download.geofabrik.de/), [Licence](https://www.openstreetmap.org/copyright) |
+| Open data | Roads and buildings for a country or region. Read the license first. | [OpenStreetMap extracts](https://download.geofabrik.de/), [Licence](https://www.openstreetmap.org/copyright) |
 
 **Practice:** load the workshop data, and show one table in QGIS. Add a point for your office.
 
@@ -126,7 +126,7 @@ A function around the column, such as `ST_Transform(geom, 3857)`, stops PostgreS
 
 ## Stage 4: Raster
 
-A raster is a grid of cells, where each cell holds a value, such as height, temperature, or a colour. PostGIS stores a large raster as many small tiles, one tile per row.
+A raster is a grid of cells, where each cell holds a value, such as height, temperature, or a color. PostGIS stores a large raster as many small tiles, one tile per row.
 
 **Learn the basics**
 
@@ -164,7 +164,7 @@ Remember three common mistakes:
 
 A raster doesn't have to be in the database. If nobody joins it with tables, files such as [Cloud Optimized GeoTIFF](https://gdal.org/en/stable/drivers/raster/cog.html) are often simpler and cheaper.
 
-**Practice:** load an elevation file for a small area, for example from the [Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM). Read the licence first. Find the height of ten points, and the average height and steepest slope of three districts. Then load the same file with a different tile size, and compare the query times and table sizes.
+**Practice:** load an elevation file for a small area, for example from the [Copernicus DEM](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM). Read the license first. Find the height of ten points, and the average height and steepest slope of three districts. Then load the same file with a different tile size, and compare the query times and table sizes.
 
 **You are done when** the ten heights match QGIS, you can explain how you handled NODATA, and you can defend your tile size with numbers.
 

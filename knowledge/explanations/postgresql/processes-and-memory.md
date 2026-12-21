@@ -11,15 +11,17 @@ last_reviewed:
 
 PostgreSQL gives each connection its own process, and all processes share one area of memory. This explains why connections are expensive, and why a small memory setting can use a lot of RAM.
 
+> **Status: draft.** Based on the official PostgreSQL 18 documentation. Not yet reviewed by a second person.
+
 **Read first:** [PostgreSQL architecture: an overview](architecture.md)
 
 ## One backend per connection
 
 The **postmaster** starts first and listens for connections. For each one, it starts a **backend** that serves that client until it disconnects.
 
-Separate processes protect each other: one session cannot easily damage another's private memory. But each has a cost, even when idle. Busy systems therefore use a connection pooler, such as PgBouncer, instead of allowing thousands of connections.
+Separate processes protect each other: one session can't easily damage another's private memory. But each has a cost, even when idle. Busy systems therefore use a connection pooler, such as PgBouncer, instead of allowing thousands of connections.
 
-If a backend crashes, the postmaster cannot be sure that shared memory is intact. It ends all sessions and runs crash recovery. This is why `kill -9` on one backend disconnects everyone.
+If a backend crashes, the postmaster can't be sure that shared memory is intact. It ends all sessions and runs crash recovery. This is why `kill -9` on one backend disconnects everyone.
 
 ## Background processes
 
@@ -63,7 +65,7 @@ Fifty of these at once could use 12.5 GB. An operation that needs more than its 
 
 The planner relies on statistics about your data. If they are out of date, it can choose a slow plan. This is why `ANALYZE` can fix a slow query that nobody changed.
 
-## Common misconceptions
+## Common misunderstandings
 
 - **"More connections mean more throughput."** Beyond what the CPUs and storage can serve, active connections compete with each other.
 - **"`work_mem` is a limit per connection."** It applies to each operation, and one query may have several.

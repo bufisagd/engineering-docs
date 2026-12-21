@@ -26,7 +26,7 @@ Database engineers who will look after Oracle databases, or migrate away from th
 - Explain instances, containers, tablespaces, and redo
 - Manage users and storage
 - Back up and recover with RMAN
-- Find slow SQL without breaking the licence
+- Find slow SQL without breaking the license
 - Explain how Data Guard and RAC protect a system
 
 ## The stages
@@ -50,7 +50,7 @@ Database engineers who will look after Oracle databases, or migrate away from th
 | SQL | How Oracle SQL differs. For example, an empty string is `NULL`. | [SQL language reference](https://docs.oracle.com/en/database/oracle/oracle-database/26/sqlrf/) |
 | Licensing | Which features cost extra | [Licensing manual](https://docs.oracle.com/en/database/oracle/oracle-database/26/dblic/) |
 
-**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/oracle/stage-1/README.md) teach each topic step by step.
+**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/oracle/README.md#stage-1-first-steps) teach each topic step by step.
 
 **Practice:** start the database, connect with `sqlplus` or SQLcl, and create a user with two tables.
 
@@ -83,7 +83,7 @@ Database engineers who will look after Oracle databases, or migrate away from th
 
 ## Stage 4: Backup and performance
 
-**Check the licence before you open a performance report.** AWR, ASH, and the tuning advisors need paid packs, and Oracle records their use.
+**Check the license before you open a performance report.** AWR, ASH, and the tuning advisors need paid packs, and Oracle records their use.
 
 | Topic | What to learn | Resource |
 |---|---|---|

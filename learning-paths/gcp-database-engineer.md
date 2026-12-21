@@ -58,7 +58,7 @@ Database engineers and DBAs who know PostgreSQL and are new to running it on Goo
 | Roles | `cloudsqlsuperuser` is not a real superuser | [Users and roles](https://docs.cloud.google.com/sql/docs/postgres/users) |
 | Extensions | Which are available | [Extensions](https://docs.cloud.google.com/sql/docs/postgres/extensions) |
 
-**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/gcp/database-engineer/stage-1/README.md) teach each topic step by step.
+**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/gcp/database-engineer/README.md#stage-1-your-first-managed-database) teach each topic step by step.
 
 **Practice:** create a small PostgreSQL instance, connect with `psql`, and change one setting. Then try three things you do on your own server, such as reading `pg_hba.conf`, becoming a superuser, and installing an extension.
 
@@ -77,7 +77,7 @@ The foundations path taught IAM, private networks, and Secret Manager in general
 | Encryption | Require TLS, and use your own key if needed | [SSL/TLS](https://docs.cloud.google.com/sql/docs/postgres/configure-ssl-instance), [CMEK](https://docs.cloud.google.com/sql/docs/postgres/cmek) |
 | Audit | Log who read or changed which data | [pgAudit](https://docs.cloud.google.com/sql/docs/postgres/pg-audit) |
 
-**Tutorials:** [Stage 2 tutorials](../knowledge/tutorials/gcp/database-engineer/stage-2/README.md) teach each topic step by step.
+**Tutorials:** [Stage 2 tutorials](../knowledge/tutorials/gcp/database-engineer/README.md#stage-2-access-and-security) teach each topic step by step.
 
 **Practice:** create an instance with only a private IP, and connect from a VM in the same network through the Auth Proxy. Log in with IAM, and turn on pgAudit for one table.
 
@@ -95,7 +95,7 @@ High availability protects you from a failed server or zone. It does not protect
 | Read replicas | Spread the read load. A replica can lag behind. | [Replication](https://docs.cloud.google.com/sql/docs/postgres/replication) |
 | Disaster recovery | Survive the loss of a region with a cross-region replica | [Disaster recovery](https://docs.cloud.google.com/sql/docs/postgres/intro-to-cloud-sql-disaster-recovery) |
 
-**Tutorials:** [Stage 3 tutorials](../knowledge/tutorials/gcp/database-engineer/stage-3/README.md) teach each topic step by step.
+**Tutorials:** [Stage 3 tutorials](../knowledge/tutorials/gcp/database-engineer/README.md#stage-3-backup-high-availability-and-disaster-recovery) teach each topic step by step.
 
 **Practice:** drop a table on purpose, and recover it with PITR. Then trigger a failover while `pgbench` is running. Finally, create a replica in a second region and promote it.
 
@@ -112,7 +112,7 @@ High availability protects you from a failed server or zone. It does not protect
 | Maintenance | When Google updates your instance, and how to choose the time | [Maintenance](https://docs.cloud.google.com/sql/docs/postgres/maintenance) |
 | Major upgrades | Upgrade in place, and the downtime it needs | [Major version upgrade](https://docs.cloud.google.com/sql/docs/postgres/upgrade-major-db-version-inplace) |
 
-**Tutorials:** [Stage 4 tutorials](../knowledge/tutorials/gcp/database-engineer/stage-4/README.md) teach each topic step by step.
+**Tutorials:** [Stage 4 tutorials](../knowledge/tutorials/gcp/database-engineer/README.md#stage-4-monitoring-performance-and-upgrades) teach each topic step by step.
 
 **Practice:** add alerts for CPU, free storage, connections, and replication lag. Generate load with `pgbench`, and find the slowest query with Query insights. Improve it, and measure again. Then write a plan for a major version upgrade.
 

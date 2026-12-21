@@ -7,9 +7,11 @@ topics: [postgresql, configuration, monitoring, vacuum, wal, replication]
 last_reviewed:
 ---
 
-# PostgreSQL operations reference
+# Operations reference
 
 **Scope:** PostgreSQL 18. Defaults are from the official documentation; your packages or configuration may differ. **[18]** marks what is new or changed in version 18.
+
+> **Status: draft.** Based on the official PostgreSQL 18 documentation. Not yet reviewed by a second person.
 
 See also: [Essential terms](terms.md) (beginner) · [Internals reference](internals-reference.md) (advanced)
 
@@ -22,6 +24,23 @@ How a setting takes effect:
 | Session | Can be set for one session, role, or database |
 | Reload | `SELECT pg_reload_conf();` |
 | Restart | `sudo systemctl restart postgresql-18`, which disconnects everyone |
+
+### Where a value comes from
+
+If a setting is made in several places, the lowest one in this table wins:
+
+| Place | Set with |
+|---|---|
+| Built-in default | |
+| `postgresql.conf` | An editor, then a reload or restart |
+| `postgresql.auto.conf` | `ALTER SYSTEM`, then a reload or restart |
+| Database | `ALTER DATABASE ... SET`, for new sessions |
+| Role | `ALTER ROLE ... SET`, for new sessions |
+| Role in one database | `ALTER ROLE ... IN DATABASE ... SET`, for new sessions |
+| Session | `SET` |
+| Transaction | `SET LOCAL` |
+
+`source`, `sourcefile`, and `pending_restart` in `pg_settings` show where the current value comes from. `pg_file_settings` shows mistakes in the files.
 
 ## Monitoring views
 
@@ -37,6 +56,7 @@ How a setting takes effect:
 | `pg_stat_replication` | How far behind is each standby? Query it on the primary. |
 | `pg_replication_slots` | Which slots exist, and do they retain WAL? |
 | `pg_stat_statements` | Which queries use the most time? An extension that must be in `shared_preload_libraries`. |
+| `pg_stat_ssl` | Is each session encrypted? |
 | `pg_settings` | What is each setting's value, and is a restart pending? |
 
 ## Memory and connections
@@ -54,10 +74,10 @@ How a setting takes effect:
 
 | Term | Definition |
 |---|---|
-| MVCC | Changes create new row versions, so reads and writes do not block each other. |
+| MVCC | Changes create new row versions, so reads and writes don't block each other. |
 | Snapshot | Decides which transactions' changes a query can see. |
 | Row lock | Held by a transaction that changes a row. Blocks other writers, not plain reads. |
-| `ACCESS EXCLUSIVE` | The strongest table lock. Blocks even `SELECT`. Taken by `DROP`, `TRUNCATE`, `VACUUM FULL`, and many `ALTER TABLE` forms. |
+| `ACCESS EXCLUSIVE` | The strongest table lock. Blocks even `SELECT`. All modes: [Lock modes](lock-modes.md). |
 | Deadlock | Transactions waiting for each other in a circle. PostgreSQL cancels one of them. |
 | Idle in transaction | A session that opened a transaction and is doing nothing. Holds locks and delays vacuum. |
 
@@ -115,7 +135,7 @@ Example: a table with 10 million rows is vacuumed after about 2 million dead tup
 | `max_wal_size` | Soft limit on WAL between checkpoints | 1 GB | Reload |
 | `checkpoint_timeout` | Maximum time between automatic checkpoints | 5 min | Reload |
 | `synchronous_commit` | What a commit waits for | `on` | Session |
-| `fsync` | Forces writes to disk. Do not turn off if you need the data. | `on` | Reload |
+| `fsync` | Forces writes to disk. Don't turn off if you need the data. | `on` | Reload |
 
 ## Replication
 

@@ -11,7 +11,7 @@ They are understanding-oriented rather than step-by-step task instructions.
 - Mechanism or flow
 - Examples or diagrams
 - Trade-offs and limitations
-- Common misconceptions
+- Common misunderstandings
 - Links to related tutorials, how-to guides, and references
 
 ## Authoring tips

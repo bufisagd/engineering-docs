@@ -9,7 +9,9 @@ last_reviewed:
 
 # Row versions and vacuum in PostgreSQL
 
-PostgreSQL does not overwrite a row when you update it. It writes a new version, so that people reading the old one are not disturbed. This is called **multiversion concurrency control (MVCC)**. The price is that old versions must be cleaned up, which is the job of **vacuum**.
+PostgreSQL doesn't overwrite a row when you update it. It writes a new version, so that people reading the old one aren't disturbed. This is called **multiversion concurrency control (MVCC)**. The price is that old versions must be cleaned up, which is the job of **vacuum**.
+
+> **Status: draft.** Based on the official PostgreSQL 18 documentation. Not yet reviewed by a second person.
 
 **Read first:** [PostgreSQL architecture: an overview](architecture.md)
 
@@ -39,7 +41,7 @@ Two sessions that change the **same row** do wait for each other.
 
 When no snapshot can see the old version any more, it is a **dead tuple**. Vacuum makes its space available for new rows. **Autovacuum** does this automatically, after enough rows have changed.
 
-Vacuum usually does not make the file smaller. A table that is much larger than its data needs is called **bloated**.
+Vacuum usually doesn't make the file smaller. A table that is much larger than its data needs is called **bloated**.
 
 ## Old transactions stop the cleanup
 
@@ -47,15 +49,16 @@ Vacuum must keep every version that some open snapshot might still need. So **on
 
 A typical cause is an application that starts a transaction and forgets to finish it. Such a session appears as `idle in transaction`.
 
-## Common misconceptions
+## Common misunderstandings
 
 - **"`DELETE` frees disk space."** It only creates dead tuples. Vacuum then makes the space reusable inside the table.
 - **"Autovacuum causes load, so turn it off."** The work then piles up and becomes bigger. Tune it instead.
 
 ## Related
 
-- Apply it: [Control table bloat](../../how-to/postgresql/control-table-bloat.md) and [Resolve blocking sessions](../../how-to/postgresql/resolve-blocking-sessions.md)
-- See it yourself: [Explore a running PostgreSQL server](../../tutorials/postgresql/stage-3/explore-running-server.md)
+- Apply it: [Control table bloat](../../how-to/postgresql/control-table-bloat.md) and [Check routine maintenance](../../how-to/postgresql/check-routine-maintenance.md)
+- See it yourself: [Explore a running PostgreSQL server](../../tutorials/postgresql/explore-running-server.md)
+- See also: [Transactions and isolation](transactions-and-isolation.md)
 - Go deeper: [Storage internals](storage-internals.md)
 
 ## Sources

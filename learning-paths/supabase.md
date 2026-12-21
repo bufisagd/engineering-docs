@@ -52,7 +52,7 @@ Database engineers who support teams that build on Supabase.
 | Limits | What you cannot do without a superuser | [Superuser access](https://supabase.com/docs/guides/database/postgres/roles-superuser) |
 | Other services | What Auth, Storage, Realtime, and Edge Functions do. An overview is enough. | [Auth](https://supabase.com/docs/guides/auth), [Storage](https://supabase.com/docs/guides/storage), [Realtime](https://supabase.com/docs/guides/realtime), [Edge Functions](https://supabase.com/docs/guides/functions) |
 
-**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/supabase/stage-1/README.md) teach each topic step by step.
+**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/supabase/README.md#stage-1-platform-basics) teach each topic step by step.
 
 **Practice:** create two related tables, add data, and connect with `psql`. Run `SHOW server_version;`, because your project may not run the PostgreSQL version that our other documents describe.
 
@@ -74,7 +74,7 @@ Remember two common mistakes:
 - A secret key bypasses RLS. Never put one in a web page, a mobile app, or Git.
 - A view bypasses the RLS of its tables by default.
 
-**Tutorials:** [Stage 2 tutorials](../knowledge/tutorials/supabase/stage-2/README.md) teach each topic step by step.
+**Tutorials:** [Stage 2 tutorials](../knowledge/tutorials/supabase/README.md#stage-2-data-api-and-row-level-security) teach each topic step by step.
 
 **Practice:** create a `notes` table where each user can read and change only their own notes. Try to read another user's notes.
 
@@ -89,7 +89,7 @@ Remember two common mistakes:
 | Testing | Test policies automatically | [Testing overview](https://supabase.com/docs/guides/local-development/testing/overview) |
 | Environments | Move a change from development to production | [Managing environments](https://supabase.com/docs/guides/deployment/managing-environments), [Branching](https://supabase.com/docs/guides/deployment/branching) |
 
-**Tutorials:** [Stage 3 tutorials](../knowledge/tutorials/supabase/stage-3/README.md) teach each topic step by step.
+**Tutorials:** [Stage 3 tutorials](../knowledge/tutorials/supabase/README.md#stage-3-local-development-and-migrations) teach each topic step by step.
 
 **Practice:** rebuild the `notes` table and its policies as migrations. Add a test that proves one user cannot read another user's notes.
 
@@ -106,7 +106,7 @@ Remember two common mistakes:
 | Monitoring | Logs and metrics | [Logs](https://supabase.com/docs/guides/observability/logs), [Metrics API](https://supabase.com/docs/guides/observability/metrics) |
 | Extensions | Which are available, and how to enable them | [Extensions](https://supabase.com/docs/guides/database/extensions) |
 
-**Tutorials:** [Stage 4 tutorials](../knowledge/tutorials/supabase/stage-4/README.md) teach each topic step by step.
+**Tutorials:** [Stage 4 tutorials](../knowledge/tutorials/supabase/README.md#stage-4-connections-and-performance) teach each topic step by step.
 
 **Practice:** load 100,000 notes, and measure a query that goes through an RLS policy. Add an index on the column that the policy uses, and measure again.
 

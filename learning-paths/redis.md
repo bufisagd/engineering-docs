@@ -38,7 +38,7 @@ Database engineers who will look after Redis servers.
 | [4](#stage-4-high-availability) | High availability | Intermediate |
 | [5](#stage-5-running-in-production) | Running in production | Advanced |
 
-> **Practice only on your own computer or VMs**, with invented data, never on shared or production servers. [Valkey](https://valkey.io/) is an open source project that started from Redis. Most of this path applies to it too. Check the [Redis licences](https://redis.io/legal/licenses/) before you choose.
+> **Practice only on your own computer or VMs**, with invented data, never on shared or production servers. [Valkey](https://valkey.io/) is an open source project that started from Redis. Most of this path applies to it too. Check the [Redis licenses](https://redis.io/legal/licenses/) before you choose.
 
 ## Stage 1: First steps
 

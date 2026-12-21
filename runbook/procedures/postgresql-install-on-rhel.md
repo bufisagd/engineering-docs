@@ -17,7 +17,7 @@ Use this procedure to set up a new, standalone PostgreSQL 18 server.
 
 **Not covered:** backups, monitoring, TLS, replication, upgrades, and data directories outside the default location. Set up backups before you store any data that matters.
 
-New to PostgreSQL? Do the [setup tutorial](../../knowledge/tutorials/postgresql/stage-1/setup-on-rhel.md) on a practice machine first.
+New to PostgreSQL? Do the [setup tutorial](../../knowledge/tutorials/postgresql/setup-on-rhel.md) on a practice machine first.
 
 ## Status, owner, and environment
 

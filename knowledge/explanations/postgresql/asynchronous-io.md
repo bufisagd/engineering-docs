@@ -11,6 +11,8 @@ last_reviewed:
 
 Version 18 can request several pages from storage at once, instead of waiting for each one. This is called **asynchronous I/O (AIO)**, and it is on by default.
 
+> **Status: draft.** Based on the official PostgreSQL 18 documentation. Not yet reviewed by a second person.
+
 **Read first:** [Processes and memory](processes-and-memory.md)
 
 ## The problem it solves
@@ -44,7 +46,7 @@ Two other settings matter most:
 - `io_workers` (default 3): the number of worker processes. Busy servers with fast storage may need more.
 - `effective_io_concurrency` (default 16): how many reads one session tries to keep in progress.
 
-Higher values are not always better. Too many reads at once increase the response time for everyone.
+Higher values aren't always better. Too many reads at once increase the response time for everyone.
 
 ## Seeing it at work
 

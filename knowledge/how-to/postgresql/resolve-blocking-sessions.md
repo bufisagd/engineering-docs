@@ -7,7 +7,7 @@ topics: [postgresql, locking, troubleshooting]
 last_reviewed:
 ---
 
-# Resolve blocking sessions in PostgreSQL
+# Resolve blocking sessions
 
 **Use case:** queries hang, the application times out, but CPU and disk are quiet. Sessions are probably waiting for a lock.
 
@@ -43,7 +43,7 @@ For a session that is idle, `blocking_query` shows its **last** statement. The l
 
 ## 2. Find the root blocker
 
-A blocker can itself be waiting. This query returns only sessions that block others and are not blocked themselves:
+A blocker can itself be waiting. This query returns only sessions that block others and aren't blocked themselves:
 
 ```sql
 SELECT pid, usename, application_name, client_addr, state,
@@ -116,6 +116,6 @@ SELECT pg_reload_conf();
 
 ## Related
 
-- [Row versions and vacuum](../../explanations/postgresql/mvcc-and-vacuum.md)
-- [Transaction and lock terms](../../references/postgresql/operations-reference.md#transactions-and-locks)
+- [Locks](../../explanations/postgresql/locks.md)
+- [Lock modes](../../references/postgresql/lock-modes.md)
 - [Official documentation: explicit locking](https://www.postgresql.org/docs/18/explicit-locking.html)

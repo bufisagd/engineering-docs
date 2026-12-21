@@ -85,13 +85,13 @@ Deleting millions of rows is slow and leaves bloat. Removing a partition takes m
 | Topic | What to learn | Resource |
 |---|---|---|
 | TimescaleDB | Automatic partitions, compression, and summaries that update themselves | [First hypertable](https://www.tigerdata.com/docs/build/how-to/your-first-hypertable), [Continuous aggregates](https://www.tigerdata.com/docs/build/continuous-aggregates/create-a-continuous-aggregate) |
-| Licence | Compression and continuous aggregates need the Community Edition. Other cloud providers may not offer it. | [Compare editions](https://www.tigerdata.com/docs/get-started/choose-your-path/timescaledb-editions) |
+| License | Compression and continuous aggregates need the Community Edition. Other cloud providers may not offer it. | [Compare editions](https://www.tigerdata.com/docs/get-started/choose-your-path/timescaledb-editions) |
 | Vacuum and WAL | Constant inserts need attention too | [Tune autovacuum](../knowledge/how-to/postgresql/tune-autovacuum.md), [Tune WAL size](../knowledge/how-to/postgresql/tune-wal-size.md) |
 | Upgrades and recovery | One more extension to upgrade, test, and restore | [TimescaleDB upgrades](https://www.tigerdata.com/docs/deploy/self-hosted/upgrades) |
 
 **Practice:** load the same data into TimescaleDB. Compare inserts, queries, disk use, and daily work with your own solution.
 
-**You are done when** you can recommend one of them for a real system, with numbers, and include the licence in your reasons.
+**You are done when** you can recommend one of them for a real system, with numbers, and include the license in your reasons.
 
 ## Final project
 

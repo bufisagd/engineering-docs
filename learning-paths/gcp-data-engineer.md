@@ -60,7 +60,7 @@ Data engineers, analytics engineers, and database engineers who build pipelines 
 | External data | Query files in Cloud Storage from BigQuery, with the same access control as tables | [BigLake](https://docs.cloud.google.com/bigquery/docs/biglake-intro) |
 | Lake layers | Raw, cleaned, and curated zones (often called bronze, silver, and gold) | [Data lake on Google Cloud](https://docs.cloud.google.com/architecture/build-a-data-lake-on-gcp) |
 
-**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/gcp/data-engineer/stage-1/README.md) teach each topic step by step.
+**Tutorials:** [Stage 1 tutorials](../knowledge/tutorials/gcp/data-engineer/README.md#stage-1-storage-and-the-data-lake) teach each topic step by step.
 
 **Practice:** load the same public dataset into a bucket as CSV and as Parquet. Query both from BigQuery as external tables, and compare the bytes scanned. Add a lifecycle rule to the raw zone.
 
@@ -81,7 +81,7 @@ BigQuery charges for data scanned or for compute capacity, and for storage. Good
 | Precomputed results | Materialized views, and when a normal table is better | [Materialized views](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro) |
 | Query cost | Estimate with a dry run, and find expensive queries with `INFORMATION_SCHEMA.JOBS` | [Control costs](https://docs.cloud.google.com/bigquery/docs/best-practices-costs), [JOBS view](https://docs.cloud.google.com/bigquery/docs/information-schema-jobs) |
 
-**Tutorials:** [Stage 2 tutorials](../knowledge/tutorials/gcp/data-engineer/stage-2/README.md) teach each topic step by step.
+**Tutorials:** [Stage 2 tutorials](../knowledge/tutorials/gcp/data-engineer/README.md#stage-2-bigquery-as-the-warehouse) teach each topic step by step.
 
 **Practice:** design a star schema for online sales, with an orders fact table and customer, product, and date dimensions. Build it twice: once unpartitioned, and once partitioned by order date and clustered by customer. Run the same five report queries on both.
 
@@ -100,7 +100,7 @@ Most data still arrives in batches. Batch pipelines are cheap and easy to rerun,
 | Spark | When you already have Spark jobs, or need Spark libraries | [Dataproc](https://docs.cloud.google.com/dataproc/docs/concepts/overview), [Serverless for Apache Spark](https://docs.cloud.google.com/dataproc-serverless/docs/overview) |
 | Batch with Beam | The same Apache Beam code for batch and streaming | [Dataflow](https://docs.cloud.google.com/dataflow/docs/overview) |
 
-**Tutorials:** [Stage 3 tutorials](../knowledge/tutorials/gcp/data-engineer/stage-3/README.md) teach each topic step by step.
+**Tutorials:** [Stage 3 tutorials](../knowledge/tutorials/gcp/data-engineer/README.md#stage-3-batch-ingestion) teach each topic step by step.
 
 **Practice:** build a pipeline that loads every new Parquet file that arrives in the raw bucket into a partitioned BigQuery table. Then add a column to the source files, and make the pipeline accept it.
 
@@ -135,7 +135,7 @@ Ask three questions about every source: how fresh the data must be, how much arr
 | Workflows of many steps | Run jobs in order, retry failures, and backfill old dates with Airflow | [Managed Service for Apache Airflow](https://docs.cloud.google.com/composer/docs/composer-3/composer-overview), formerly Cloud Composer |
 | Simple scheduling | Scheduled queries and Workflows, and when they are enough | [Scheduled queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries), [Workflows](https://docs.cloud.google.com/workflows/docs/overview) |
 
-**Tutorials:** [Stage 5 tutorials](../knowledge/tutorials/gcp/data-engineer/stage-5/README.md) teach each topic step by step.
+**Tutorials:** [Stage 5 tutorials](../knowledge/tutorials/gcp/data-engineer/README.md#stage-5-transformation-and-orchestration) teach each topic step by step.
 
 **Practice:** in Dataform, turn the raw CDC table from stage 4 into a cleaned table and a customer dimension that keeps history. Make the fact table incremental. Add tests for unique keys and missing values. Run it twice in a row. Then orchestrate the load from stage 3 and the Dataform run as one Composer DAG.
 
@@ -169,7 +169,7 @@ You will build the controls here. Deciding the company-wide rules is part of the
 | Machine learning in SQL | Train and use models without moving data | [BigQuery ML](https://docs.cloud.google.com/bigquery/docs/bqml-introduction) |
 | Vector search | Find similar items using embeddings stored in BigQuery | [Vector search](https://docs.cloud.google.com/bigquery/docs/vector-search-intro) |
 
-**Tutorials:** [Stage 7 tutorials](../knowledge/tutorials/gcp/data-engineer/stage-7/README.md) teach each topic step by step.
+**Tutorials:** [Stage 7 tutorials](../knowledge/tutorials/gcp/data-engineer/README.md#stage-7-serving-data-and-machine-learning) teach each topic step by step.
 
 **Practice:** build a dashboard on the curated tables from stage 5. Share one curated dataset with a second project through BigQuery sharing. Train a simple BigQuery ML model that predicts which customers will order again.
 

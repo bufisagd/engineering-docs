@@ -1,5 +1,5 @@
 ---
-description: The essential PostgreSQL 18 terms for newcomers, with the main RHEL paths and commands.
+description: The essential PostgreSQL 18 terms for newcomers, with the main RHEL paths.
 owner: Claude
 status: draft
 level: beginner
@@ -7,11 +7,13 @@ topics: [postgresql, architecture]
 last_reviewed:
 ---
 
-# PostgreSQL essential terms
+# Essential terms
 
 **Scope:** the words you need first, for PostgreSQL 18. Paths are for PGDG packages on RHEL.
 
-More detail: [Operations reference](operations-reference.md) (intermediate) · [Internals reference](internals-reference.md) (advanced)
+> **Status: draft.** Based on the official PostgreSQL 18 documentation. Not yet reviewed by a second person.
+
+See also: [psql commands](psql-commands.md) · [Linux commands](linux-commands.md) · [Operations reference](operations-reference.md) (intermediate) · [Internals reference](internals-reference.md) (advanced)
 
 ## Structure
 
@@ -49,7 +51,7 @@ More detail: [Operations reference](operations-reference.md) (intermediate) · [
 |---|---|
 | Backup | A separate copy of the data, used to restore it. |
 | Primary | The server that accepts changes. |
-| Standby | A second server that follows the primary. It does not replace a backup. |
+| Standby | A second server that follows the primary. It doesn't replace a backup. |
 
 ## Where things are on RHEL
 
@@ -62,19 +64,6 @@ More detail: [Operations reference](operations-reference.md) (intermediate) · [
 | Who may connect | `/var/lib/pgsql/18/data/pg_hba.conf` |
 | Server log | `/var/lib/pgsql/18/data/log/` |
 
-## Useful `psql` commands
-
-| Command | Shows or does |
-|---|---|
-| `\l` | List databases |
-| `\c shop` | Connect to the database `shop` |
-| `\dt` | List tables |
-| `\d orders` | Describe the table `orders` |
-| `\du` | List roles |
-| `\?` | Help |
-| `\q` | Quit |
-
 ## Sources
 
 - [PostgreSQL 18 glossary](https://www.postgresql.org/docs/18/glossary.html)
-- [psql](https://www.postgresql.org/docs/18/app-psql.html)

@@ -17,6 +17,8 @@ PostgreSQL is a program that stores data and answers questions about it. When it
 
 Once you know how these three work together, most of PostgreSQL's behavior makes sense.
 
+> **Status: draft.** Based on the official PostgreSQL 18 documentation. Not yet reviewed by a second person.
+
 ## The big picture
 
 ```mermaid
@@ -46,7 +48,7 @@ SELECT amount FROM orders WHERE order_id = 42;
 
 1. Your backend works out the best way to find the row.
 2. It looks for the data in shared memory.
-3. If the data is not there, it is read from disk into memory.
+3. If the data isn't there, it is read from disk into memory.
 4. The backend sends you the result.
 
 Memory is much faster than disk, so data that is used often stays in memory.
@@ -66,7 +68,7 @@ Why write to the log first? Adding a line to a notebook is quicker than finding 
 
 ## An update keeps the old version for a while
 
-PostgreSQL does not overwrite a row. It adds a new version and keeps the old one. Someone who is still reading the old version is not disturbed, so **readers and writers do not have to wait for each other**.
+PostgreSQL doesn't overwrite a row. It adds a new version and keeps the old one. Someone who is still reading the old version isn't disturbed, so **readers and writers don't have to wait for each other**.
 
 Old versions eventually need to be removed. A background process called **autovacuum** does this for you.
 
@@ -77,13 +79,13 @@ Old versions eventually need to be removed. A background process called **autova
 
 ## Remember these three things
 
-1. Each connection is a process, so connections are not free.
+1. Each connection is a process, so connections aren't free.
 2. A change goes to the log first, and to the data files later.
 3. An update creates a new row version, and autovacuum cleans up the old one.
 
-## Next steps
+## Related
 
-- Try it: [Set up PostgreSQL on RHEL](../../tutorials/postgresql/stage-1/setup-on-rhel.md)
+- Try it: [Set up PostgreSQL on RHEL](../../tutorials/postgresql/setup-on-rhel.md)
 - Look up a word: [Essential terms](../../references/postgresql/terms.md)
 - Go deeper (intermediate):
   - [Processes and memory](processes-and-memory.md)

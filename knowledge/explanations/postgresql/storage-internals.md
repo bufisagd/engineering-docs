@@ -11,6 +11,8 @@ last_reviewed:
 
 A table is a file made of 8 kB pages. How PostgreSQL arranges rows in those pages explains several things you may notice in production: why one extra index slows down updates, why large values behave differently, and why old tables still need vacuuming.
 
+> **Status: draft.** Based on the official PostgreSQL 18 documentation. Not yet reviewed by a second person.
+
 **Read first:** [Row versions and vacuum](mvcc-and-vacuum.md)
 
 ## Inside a page
@@ -30,7 +32,7 @@ Each table or index is stored in files of up to 1 GB. A heap (table) page looks 
 
 A tuple's address, its `ctid`, is the page number and the line pointer number. Index entries lead to this address.
 
-Version 18 enables **data checksums** by default in new clusters. They detect pages damaged by storage, but cannot repair them. `pg_upgrade` requires the same checksum setting in both clusters.
+Version 18 enables **data checksums** by default in new clusters. They detect pages damaged by storage, but can't repair them. `pg_upgrade` requires the same checksum setting in both clusters.
 
 ## Companion files
 
@@ -43,7 +45,7 @@ An index-only scan becomes slower when the visibility map is out of date. The so
 
 ## Large values: TOAST
 
-A row must fit in one page. When it exceeds about 2 kB, PostgreSQL compresses its large values or moves them to a separate TOAST table. Queries that do not select these columns avoid reading them, which is one reason to avoid `SELECT *`.
+A row must fit in one page. When it exceeds about 2 kB, PostgreSQL compresses its large values or moves them to a separate TOAST table. Queries that don't select these columns avoid reading them, which is one reason to avoid `SELECT *`.
 
 ## Updates that skip the indexes: HOT
 
@@ -58,7 +60,7 @@ So an index on a column that changes often has a hidden cost. It can disable HOT
 
 Transaction IDs have 32 bits, so they are eventually reused. A row created long ago could then appear to come from the future. To prevent this, vacuum **freezes** old tuples, which marks them as visible to everyone.
 
-Autovacuum forces this once a table's age passes `autovacuum_freeze_max_age` (200 million transactions by default), even if autovacuum is disabled. If freezing still cannot keep up, PostgreSQL eventually refuses commands that need a new transaction ID. Reads continue to work.
+Autovacuum forces this once a table's age passes `autovacuum_freeze_max_age` (200 million transactions by default), even if autovacuum is disabled. If freezing still can't keep up, PostgreSQL eventually refuses commands that need a new transaction ID. Reads continue to work.
 
 In version 18, normal vacuums also freeze some pages early. This spreads out work that used to arrive all at once.
 

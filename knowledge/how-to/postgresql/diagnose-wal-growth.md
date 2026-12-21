@@ -7,20 +7,20 @@ topics: [postgresql, wal, troubleshooting]
 last_reviewed:
 ---
 
-# Diagnose WAL growth in PostgreSQL
+# Diagnose WAL growth
 
 **Use case:** the `pg_wal` directory keeps growing, or checkpoints run too often.
 
 **Outcome:** you find the cause, and disk usage returns to normal.
 
-> **Status: draft.** Written for PostgreSQL 18. The queries were tested on version 16, except for `inactive_since` and `pg_stat_checkpointer`, which do not exist there and follow the version 18 documentation. Validate on a test system before production use.
+> **Status: draft.** Written for PostgreSQL 18. The queries were tested on version 16, except for `inactive_since` and `pg_stat_checkpointer`, which don't exist there and follow the version 18 documentation. Validate on a test system before production use.
 
 > **Warning:** never delete files from `pg_wal` by hand, even when the disk is full. Doing so can make the cluster unrecoverable.
 
 ## Scope and prerequisites
 
 - A superuser, or a role with `pg_monitor` for the queries. Configuration changes and dropping slots need more rights.
-- If the disk is nearly full, add space first if you can. PostgreSQL shuts down when it cannot write WAL.
+- If the disk is nearly full, add space first if you can. PostgreSQL shuts down when it can't write WAL.
 
 ## 1. Measure the WAL
 
@@ -69,7 +69,7 @@ FROM pg_stat_archiver;
 
 If `last_failed_time` is more recent than `last_archived_time`, archiving is failing. Find the reason in the server log, then fix the archive destination: typical causes are a full disk, permissions, or the network. PostgreSQL retries automatically.
 
-Do not replace `archive_command` with one that always succeeds just to free space. That leaves a gap, and you cannot recover past it without a new base backup.
+Don't replace `archive_command` with one that always succeeds just to free space. That leaves a gap, and you can't recover past it without a new base backup.
 
 If both steps found nothing, check `SHOW wal_keep_size;`, which sets a minimum amount of WAL to keep.
 
@@ -101,8 +101,8 @@ To stop an abandoned slot from filling the disk again, [limit what slots can ret
 
 ## Risks and recovery notes
 
-- Dropping a replication slot cannot be undone. Its consumer may have to be rebuilt.
-- Files deleted by hand from `pg_wal` can make the cluster unrecoverable. If that has happened, do not restart the server, and get help first.
+- Dropping a replication slot can't be undone. Its consumer may have to be rebuilt.
+- Files deleted by hand from `pg_wal` can make the cluster unrecoverable. If that has happened, don't restart the server, and get help first.
 - If the disk is already full, add space and then start the server. It runs crash recovery by itself.
 
 ## Related

@@ -7,7 +7,7 @@ topics: [postgresql, vacuum, storage]
 last_reviewed:
 ---
 
-# Reclaim table space in PostgreSQL
+# Reclaim table space
 
 **Use case:** a one-off event, such as a mass delete, left a table or index file that is mostly empty, and you need the disk space back.
 
@@ -15,11 +15,11 @@ last_reviewed:
 
 > **Status: draft.** Written for PostgreSQL 18. The SQL was tested on version 16. Validate on a test system before production use.
 
-Most tables reuse their free space, so you usually do not need this. If the table will grow back to the same size, leave it as it is.
+Most tables reuse their free space, so you usually don't need this. If the table will grow back to the same size, leave it as it is.
 
 ## Scope and prerequisites
 
-- You have followed [Control table bloat](control-table-bloat.md), so that the bloat does not simply return
+- You have followed [Control table bloat](control-table-bloat.md), so that the bloat doesn't simply return
 - The table owner or a superuser
 - Free disk space for a second copy of the table or index
 - For a table: an approved maintenance window
@@ -62,7 +62,7 @@ SET lock_timeout = '5s';
 VACUUM (FULL, ANALYZE) orders;
 ```
 
-`lock_timeout` makes the command give up if it cannot get the lock quickly, instead of making other queries wait behind it. This also rebuilds all indexes on the table, so step 2 is then not needed.
+`lock_timeout` makes the command give up if it can't get the lock quickly, instead of making other queries wait behind it. This also rebuilds all indexes on the table, so step 2 is then not needed.
 
 If you must stop it, cancel the command. The original table stays intact.
 

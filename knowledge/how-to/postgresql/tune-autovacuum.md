@@ -7,7 +7,7 @@ topics: [postgresql, vacuum, performance, configuration]
 last_reviewed:
 ---
 
-# Tune autovacuum in PostgreSQL
+# Tune autovacuum
 
 **Use case:** dead tuples keep building up on a large or busy table, although nothing is holding vacuum back.
 
@@ -17,7 +17,7 @@ last_reviewed:
 
 ## Scope and prerequisites
 
-- You have followed [Control table bloat](control-table-bloat.md). Tuning does not help while an old transaction or slot holds vacuum back.
+- You have followed [Control table bloat](control-table-bloat.md). Tuning doesn't help while an old transaction or slot holds vacuum back.
 - The table owner for step 1, a superuser for step 2
 
 The examples use a table named `orders`.
@@ -48,7 +48,7 @@ ALTER SYSTEM SET autovacuum_max_workers = 5;
 SELECT pg_reload_conf();
 ```
 
-The workers share one I/O cost budget, so adding more does not raise the total speed by itself. If vacuums run constantly and still fall behind, also raise `autovacuum_vacuum_cost_limit`, provided that your storage has capacity to spare.
+The workers share one I/O cost budget, so adding more doesn't raise the total speed by itself. If vacuums run constantly and still fall behind, also raise `autovacuum_vacuum_cost_limit`, provided that your storage has capacity to spare.
 
 ## 3. Validate
 
@@ -65,7 +65,7 @@ Success looks like this:
 
 - `last_autovacuum` is recent and `autovacuum_count` increases
 - `n_dead_tup` stays near your new target
-- `autovacuum_seconds` does not rise so fast that a worker is always busy with this table
+- `autovacuum_seconds` doesn't rise so fast that a worker is always busy with this table
 
 Also watch storage load. If vacuum now slows down queries, lower `autovacuum_vacuum_cost_limit` again.
 
@@ -73,7 +73,7 @@ Also watch storage load. If vacuum now slows down queries, lower `autovacuum_vac
 
 - More frequent vacuums mean more I/O. Change one table or one setting at a time, and watch the effect.
 - Each worker can use up to `autovacuum_work_mem`, so more workers need more memory.
-- Do not turn autovacuum off to reduce load. Dead tuples then build up, and wraparound protection will eventually start it anyway.
+- Don't turn autovacuum off to reduce load. Dead tuples then build up, and wraparound protection will eventually start it anyway.
 
 ## Related
 

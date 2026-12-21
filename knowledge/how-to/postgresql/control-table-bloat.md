@@ -7,7 +7,7 @@ topics: [postgresql, vacuum, performance, troubleshooting]
 last_reviewed:
 ---
 
-# Control table bloat in PostgreSQL
+# Control table bloat
 
 **Use case:** a table keeps growing although its row count is stable, or queries on a frequently updated table become slower over time.
 
@@ -36,7 +36,7 @@ LIMIT 10;
 
 These counts are estimates. Up to about 20% dead tuples is normal with default settings, because that is roughly when autovacuum starts.
 
-Dead tuples are not the same as bloat. After a vacuum, the dead tuples are gone, but the file may still be large and mostly empty. To measure that, use the `pgstattuple` extension (from `postgresql18-contrib`):
+Dead tuples aren't the same as bloat. After a vacuum, the dead tuples are gone, but the file may still be large and mostly empty. To measure that, use the `pgstattuple` extension (from `postgresql18-contrib`):
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS pgstattuple;
@@ -46,7 +46,7 @@ FROM pgstattuple_approx('orders');
 
 ## 2. Check what holds vacuum back
 
-Vacuum cannot remove versions that an old snapshot might still need. **Tuning does not help until you remove the cause.**
+Vacuum can't remove versions that an old snapshot might still need. **Tuning doesn't help until you remove the cause.**
 
 ```sql
 -- Long transactions

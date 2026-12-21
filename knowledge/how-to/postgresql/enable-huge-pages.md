@@ -7,7 +7,7 @@ topics: [postgresql, rhel, configuration, performance]
 last_reviewed:
 ---
 
-# Enable huge pages for PostgreSQL
+# Enable huge pages
 
 **Use case:** a dedicated server has a large `shared_buffers`, about 8 GB or more, and you want to reduce the cost of managing that memory.
 
